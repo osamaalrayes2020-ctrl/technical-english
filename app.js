@@ -337,9 +337,47 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="152" font-size="10" fill="#1e7a4f" text-anchor="middle">3. بعد الشك: الحديد trapped in tension ← مقاومة انحناء أعلى</text>
 <text x="160" y="172" font-size="10.5" fill="#6f6a5c" text-anchor="middle">in-situ = بالموقع · precast = بالمصنع</text>
 </svg>`;
+  },
+  minerals() {
+    return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="180" fill="#fffdf6" rx="10"/>
+<text x="160" y="20" font-size="12.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">rock → minerals</text>
+<ellipse cx="160" cy="66" rx="70" ry="30" fill="#8a8f98"/>
+<circle cx="130" cy="60" r="9" fill="#c9a227"/><circle cx="168" cy="74" r="7" fill="#b3261e"/><circle cx="190" cy="58" r="8" fill="#1e7a4f"/>
+<text x="160" y="112" font-size="10.5" fill="#6f6a5c" text-anchor="middle">صخر = خليط معادن (+ مواد عضوية سابقة أحيانًا)</text>
+<text x="70" y="140" font-size="10.5" fill="#1c2340" text-anchor="middle">iron ore ← فلز</text>
+<text x="160" y="140" font-size="10.5" fill="#1c2340" text-anchor="middle">diamond ← كشط</text>
+<text x="250" y="140" font-size="10.5" fill="#1c2340" text-anchor="middle">silica ← زجاج</text>
+<text x="160" y="164" font-size="10" fill="#6f6a5c" text-anchor="middle">معادن نقية، غير عضوية، من باطن الأرض</text>
+</svg>`;
+  },
+  glasstypes() {
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="250" fill="#fffdf6" rx="10"/>
+<text x="55" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">annealed</text>
+<rect x="25" y="26" width="60" height="40" rx="3" fill="#bcd7e8" stroke="#1c2340"/>
+<path d="M40 40 L55 52 M60 34 L48 58 M70 44 L58 60" stroke="#b3261e" stroke-width="1.6"/>
+<text x="55" y="82" font-size="9.5" fill="#b3261e" text-anchor="middle">شظايا حادة خطيرة ✗</text>
+<text x="160" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">toughened / tempered</text>
+<rect x="130" y="26" width="60" height="40" rx="3" fill="#bcd7e8" stroke="#1c2340"/>
+<circle cx="142" cy="36" r="1.8" fill="#1c2340"/><circle cx="156" cy="44" r="1.8" fill="#1c2340"/><circle cx="170" cy="36" r="1.8" fill="#1c2340"/><circle cx="146" cy="54" r="1.8" fill="#1c2340"/><circle cx="168" cy="56" r="1.8" fill="#1c2340"/><circle cx="180" cy="50" r="1.8" fill="#1c2340"/><circle cx="136" cy="48" r="1.8" fill="#1c2340"/>
+<text x="160" y="82" font-size="9.5" fill="#1e7a4f" text-anchor="middle">يتهشّم لحبيبات آمنة ✓</text>
+<text x="265" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">laminated</text>
+<rect x="235" y="26" width="60" height="40" rx="3" fill="#bcd7e8" stroke="#1c2340"/>
+<rect x="235" y="44" width="60" height="5" fill="#c9a227"/>
+<path d="M248 34 L262 56 M278 32 L268 60" stroke="#b3261e" stroke-width="1.6"/>
+<text x="265" y="82" font-size="9.5" fill="#1e7a4f" text-anchor="middle">القطع ملتصقة بالبوليمر ✓</text>
+<text x="160" y="116" font-size="11" fill="#1c2340" text-anchor="middle">ليش laminated للسيارات؟</text>
+<text x="160" y="136" font-size="10" fill="#6f6a5c" text-anchor="middle">toughened ما بيتحمّل الأجسام الصغيرة المتطايرة (حجارة)</text>
+<text x="160" y="156" font-size="10" fill="#6f6a5c" text-anchor="middle">laminated: زجاج–بوليمر–زجاج، قوي + القطع ما بتطير</text>
+<text x="160" y="190" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">float glass ← molten glass on molten tin</text>
+<rect x="60" y="200" width="200" height="16" rx="3" fill="#8a8f98"/>
+<rect x="60" y="196" width="200" height="7" rx="3" fill="#bcd7e8" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="160" y="232" font-size="9.5" fill="#6f6a5c" text-anchor="middle">الزجاج المنصهر يطفو على القصدير المنصهر = ألواح مسطحة</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
