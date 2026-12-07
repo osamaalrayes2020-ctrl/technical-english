@@ -437,6 +437,48 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  briefcards() {
+    return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="220" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">design brief — عناصر موجز التصميم</text>
+<rect x="16" y="26" width="90" height="56" rx="8" fill="#c9a227" opacity=".8"/>
+<text x="61" y="46" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold">function</text>
+<text x="61" y="62" font-size="8.5" fill="#1c2340" text-anchor="middle">شو بيعمل؟</text>
+<text x="61" y="76" font-size="8" fill="#6f6a5c" text-anchor="middle">أهداف أداء</text>
+<rect x="115" y="26" width="90" height="56" rx="8" fill="#8a8f98" opacity=".6" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="160" y="46" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .3s forwards">constraints</text>
+<text x="160" y="62" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">قيود: حجم/وزن</text>
+<text x="160" y="76" font-size="8" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">must not exceed</text>
+<rect x="214" y="26" width="90" height="56" rx="8" fill="#b8933d" opacity=".8" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="259" y="46" font-size="9.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .6s forwards">comparative</text>
+<text x="259" y="62" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">أحسن من السوق</text>
+<text x="259" y="76" font-size="8" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">existing models</text>
+<rect x="66" y="94" width="90" height="56" rx="8" fill="#1e7a4f" opacity=".55" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="111" y="114" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .9s forwards">features</text>
+<text x="111" y="130" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">ميزات إلزامية</text>
+<text x="111" y="144" font-size="8" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">قفل، شحن...</text>
+<rect x="165" y="94" width="90" height="56" rx="8" fill="#b3261e" opacity=".55" style="opacity:0;animation:fadein 1s 1.2s forwards"/>
+<text x="210" y="114" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s 1.2s forwards">budget</text>
+<text x="210" y="130" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s 1.2s forwards">سقف التكلفة</text>
+<text x="210" y="144" font-size="8" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s 1.2s forwards">cost-effective</text>
+<text x="160" y="176" font-size="9.5" fill="#1c2340" text-anchor="middle">بيحرّره مهندس المشروع (drawn up)</text>
+<text x="160" y="196" font-size="9" fill="#6f6a5c" text-anchor="middle">للمنتج المقترح (proposed) → design solution</text>
+</svg>`;
+  },
+  safetyfactor() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">factor of safety</text>
+<rect x="40" y="120" width="120" height="24" fill="#8a8f98" opacity=".7"/>
+<text x="100" y="112" font-size="9" fill="#1c2340" text-anchor="middle">worst-case load (أسوأ سيناريو)</text>
+<rect x="40" y="60" width="180" height="24" fill="#c9a227" opacity=".85" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="130" y="52" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .4s forwards">× 1.5 = تصميم يتحمل +50%</text>
+<line x1="160" y1="88" x2="160" y2="116" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="166" y="104" font-size="9" fill="#b3261e">هامش الأمان</text>
+<text x="160" y="164" font-size="9.5" fill="#1c2340" text-anchor="middle">determine → quantify (أرقام) → factor in → size</text>
+<text x="160" y="184" font-size="9" fill="#6f6a5c" text-anchor="middle">overdesign مكلف · belt and braces = أمان مضاعف منطقي</text>
+</svg>`;
+  },
   nonferrous() {
     return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="210" fill="#fffdf6" rx="10"/>
@@ -790,7 +832,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
