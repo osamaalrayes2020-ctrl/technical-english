@@ -197,9 +197,71 @@ ${cell(113, 122, `<line x1="160" y1="134" x2="160" y2="168" stroke="#c9a227" str
 ${cell(218, 122, `<line x1="232" y1="146" x2="232" y2="166" stroke="#c9a227" stroke-width="2.4" marker-end="url(#ah2)"/><line x1="250" y1="146" x2="250" y2="166" stroke="#c9a227" stroke-width="2.4" marker-end="url(#ah2)"/><line x1="268" y1="146" x2="268" y2="166" stroke="#c9a227" stroke-width="2.4" marker-end="url(#ah2)"/><rect x="228" y="168" width="48" height="5" fill="#1c2340"/>`, 'UDL', 'موزّع بانتظام')}
 <defs><marker id="ah2" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#c9a227"/></marker></defs>
 </svg>`;
+  },
+  forces5() {
+    const bar=(x,y,w2,h2)=>`<rect x="${x}" y="${y}" width="${w2}" height="${h2}" rx="4" fill="#b8933d"/>`;
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="250" fill="#fffdf6" rx="10"/>
+<text x="52" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">tension</text>
+<line x1="20" y1="52" x2="6" y2="52" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/><line x1="84" y1="52" x2="98" y2="52" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+${bar(22,42,60,20)}
+<text x="160" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">compression</text>
+<line x1="118" y1="52" x2="132" y2="52" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)" transform="rotate(180 125 52)"/><line x1="202" y1="52" x2="188" y2="52" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)" transform="rotate(180 195 52)"/>
+${bar(134,42,52,20)}
+<text x="268" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">bending</text>
+<path d="M232 40 Q268 78 304 40" fill="none" stroke="#b8933d" stroke-width="9" stroke-linecap="round"/>
+<line x1="268" y1="22" x2="268" y2="38" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<text x="80" y="112" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">torsion / torque</text>
+<rect x="40" y="126" width="80" height="18" rx="9" fill="#b8933d"/>
+<path d="M46 126 A 12 12 0 0 1 58 122" fill="none" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<path d="M114 144 A 12 12 0 0 1 102 150" fill="none" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<text x="230" y="112" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">shear</text>
+${bar(190,120,70,16)}${bar(200,140,70,16)}
+<line x1="196" y1="112" x2="196" y2="122" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<line x1="276" y1="164" x2="276" y2="154" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<text x="160" y="196" font-size="11.5" fill="#6f6a5c" text-anchor="middle">stretch · squash · bend · twist · scissor</text>
+<text x="160" y="216" font-size="11.5" fill="#6f6a5c" text-anchor="middle">شد · سحق · انحناء · لفّ · قص</text>
+</svg>`;
+  },
+  beam() {
+    return `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="190" fill="#fffdf6" rx="10"/>
+<path d="M30 70 Q160 130 290 70" fill="none" stroke="#b8933d" stroke-width="16" stroke-linecap="round" style="stroke-dasharray:300;stroke-dashoffset:300;animation:drawline 2s ease forwards"/>
+<path d="M30 70 Q160 116 290 70" fill="none" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 4" style="opacity:0;animation:fadein 1s 1.4s forwards"/>
+<text x="160" y="128" font-size="10.5" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s 1.4s forwards">neutral axis — free from stress</text>
+<line x1="160" y1="16" x2="160" y2="40" stroke="#c9a227" stroke-width="3.5" marker-end="url(#ah2)"/>
+<polygon points="26,86 44,86 35,100" fill="#1c2340"/><polygon points="276,86 294,86 285,100" fill="#1c2340"/>
+<text x="160" y="60" font-size="10.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .8s forwards">compression ↑ · tension ↓</text>
+<text x="160" y="176" font-size="11.5" fill="#6f6a5c" text-anchor="middle">simply supported beam — sagging</text>
+</svg>`;
+  },
+  failures() {
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="250" fill="#fffdf6" rx="10"/>
+<text x="56" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">fracture</text>
+<rect x="16" y="30" width="36" height="14" rx="3" fill="#b8933d"/><rect x="60" y="30" width="36" height="14" rx="3" fill="#b8933d" transform="rotate(8 60 30)"/>
+<path d="M52 30 L58 38 L50 44" stroke="#b3261e" stroke-width="2" fill="none"/>
+<text x="56" y="62" font-size="10" fill="#6f6a5c" text-anchor="middle">tension</text>
+<text x="160" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">crush</text>
+<rect x="132" y="38" width="56" height="8" rx="2" fill="#b8933d"/>
+<line x1="160" y1="18" x2="160" y2="32" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<text x="160" y="62" font-size="10" fill="#6f6a5c" text-anchor="middle">thick + compression</text>
+<text x="264" y="18" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">buckle</text>
+<path d="M264 26 Q 280 44 264 56" fill="none" stroke="#b8933d" stroke-width="6" stroke-linecap="round"/>
+<line x1="264" y1="12" x2="264" y2="24" stroke="#c9a227" stroke-width="3" marker-end="url(#ah2)"/>
+<text x="264" y="70" font-size="10" fill="#6f6a5c" text-anchor="middle">slender + compression</text>
+<text x="160" y="100" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">bending failure</text>
+<path d="M70 118 Q160 152 250 118" fill="none" stroke="#b8933d" stroke-width="10" stroke-linecap="round"/>
+<path d="M150 134 L160 142 L152 146" stroke="#b3261e" stroke-width="2" fill="none"/>
+<text x="160" y="166" font-size="10" fill="#6f6a5c" text-anchor="middle">fracture على جهة الشد · crush على جهة الضغط</text>
+<text x="160" y="196" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">shear / torsion</text>
+<rect x="110" y="206" width="46" height="12" rx="3" fill="#b8933d"/><rect x="164" y="206" width="46" height="12" rx="3" fill="#b8933d"/>
+<path d="M156 206 L164 212 L156 218" stroke="#b3261e" stroke-width="2" fill="none"/>
+<text x="160" y="236" font-size="10" fill="#6f6a5c" text-anchor="middle">shear = قصّ مفاجئ · torsion = كسر أو قصّ</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
