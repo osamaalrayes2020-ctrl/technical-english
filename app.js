@@ -493,6 +493,59 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="186" font-size="9" fill="#6f6a5c" text-anchor="middle">بتتحط بين رأس البرغي/الصامولة والقطعة</text>
 </svg>`;
   },
+  circleparts() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<circle cx="160" cy="105" r="72" fill="none" stroke="#1c2340" stroke-width="2.4"/>
+<circle cx="160" cy="105" r="2.6" fill="#1c2340"/>
+<line x1="88" y1="105" x2="232" y2="105" stroke="#b3261e" stroke-width="1.8"/>
+<text x="160" y="98" font-size="9" fill="#b3261e" text-anchor="middle">diameter (عبر المركز)</text>
+<line x1="160" y1="105" x2="216" y2="153" stroke="#1e7a4f" stroke-width="1.8"/>
+<text x="204" y="128" font-size="9" fill="#1e7a4f">radius</text>
+<path d="M88 105 A72 72 0 0 1 160 33" stroke="#c9a227" stroke-width="4" fill="none"/>
+<text x="92" y="48" font-size="9" fill="#b8933d">arc (قوس منحني)</text>
+<line x1="88" y1="105" x2="160" y2="33" stroke="#6f6a5c" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="96" y="76" font-size="9" fill="#6f6a5c">chord (وتر مستقيم)</text>
+<circle cx="160" cy="105" r="80" fill="none" stroke="#8a8f98" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="160" y="196" font-size="9" fill="#6f6a5c" text-anchor="middle">circumference = محيط الدايرة</text>
+</svg>`;
+  },
+  tyrearc() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="16" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">قبل: arc</text>
+<circle cx="80" cy="92" r="52" fill="none" stroke="#1c2340" stroke-width="2.2"/>
+<circle cx="80" cy="92" r="30" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<path d="M50 130 A52 52 0 0 0 110 130" stroke="#c9a227" stroke-width="4" fill="none"/>
+<text x="80" y="152" font-size="8.5" fill="#b8933d" text-anchor="middle">قوس بين A وB</text>
+<text x="80" y="168" font-size="8.5" fill="#6f6a5c" text-anchor="middle">الداخلية = الجنط</text>
+<text x="240" y="16" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">بعد: chord</text>
+<circle cx="240" cy="86" r="52" fill="none" stroke="#1c2340" stroke-width="2.2"/>
+<circle cx="240" cy="86" r="30" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<rect x="180" y="136" width="120" height="8" fill="#8a8f98"/>
+<line x1="210" y1="134" x2="270" y2="134" stroke="#b3261e" stroke-width="4"/>
+<text x="240" y="128" font-size="8.5" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .4s forwards">مشوّه = خط مستقيم</text>
+<text x="240" y="160" font-size="8.5" fill="#6f6a5c" text-anchor="middle">compressed on the road</text>
+<text x="160" y="196" font-size="9.5" fill="#1c2340" text-anchor="middle">طول القوس ≠ طول الوتر ← التصميم يراعي الفرق</text>
+</svg>`;
+  },
+  pipedim() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<circle cx="160" cy="105" r="70" fill="#8a8f98"/>
+<circle cx="160" cy="105" r="50" fill="#fffdf6"/>
+<line x1="90" y1="105" x2="230" y2="105" stroke="#b3261e" stroke-width="1.8" marker-start="url(#parr3)" marker-end="url(#parr3)"/>
+<text x="160" y="96" font-size="9" fill="#b3261e" text-anchor="middle">OD (القطر الخارجي)</text>
+<line x1="110" y1="105" x2="210" y2="105" stroke="#1e7a4f" stroke-width="1.8" marker-start="url(#parr4)" marker-end="url(#parr4)"/>
+<text x="160" y="118" font-size="9" fill="#1e7a4f" text-anchor="middle">ID = bore (التجويف)</text>
+<circle cx="160" cy="35" r="3.4" fill="#c9a227"/>
+<text x="172" y="30" font-size="9" fill="#b8933d">crown: أعلى نقطة خارجية</text>
+<circle cx="160" cy="155" r="3.4" fill="#1c2340" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="172" y="160" font-size="9" fill="#1c2340" style="opacity:0;animation:fadein 1s .4s forwards">invert: أدنى نقطة داخلية</text>
+<text x="160" y="192" font-size="9" fill="#6f6a5c" text-anchor="middle">invert بلمس المي · crown مستحيل يلمسها</text>
+<defs><marker id="parr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker><marker id="parr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker></defs>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -935,7 +988,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
