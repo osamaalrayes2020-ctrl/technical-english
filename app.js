@@ -437,6 +437,62 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  boltparts() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<rect x="40" y="60" width="30" height="60" rx="4" fill="#8a8f98"/>
+<text x="55" y="54" font-size="9" fill="#1c2340" text-anchor="middle">hex head</text>
+<rect x="70" y="76" width="120" height="28" fill="#b9b3a6"/>
+<path d="M75 76 l8 28 M90 76 l8 28 M105 76 l8 28 M120 76 l8 28 M135 76 l8 28 M150 76 l8 28 M165 76 l8 28" stroke="#1c2340" stroke-width="1.2"/>
+<text x="130" y="70" font-size="9" fill="#1c2340" text-anchor="middle">threads (helical) على الـ shaft</text>
+<rect x="190" y="70" width="26" height="40" rx="4" fill="#c9a227" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="203" y="132" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .4s forwards">nut</text>
+<path d="M240 80 a22 22 0 1 1 -6 16" stroke="#1e7a4f" stroke-width="2" fill="none" marker-end="url(#parr2)"/>
+<text x="246" y="66" font-size="9" fill="#1e7a4f">ربط = clockwise</text>
+<text x="246" y="140" font-size="9" fill="#6f6a5c">فك = anticlockwise</text>
+<circle cx="55" cy="160" r="12" fill="none" stroke="#1c2340" stroke-width="2"/>
+<path d="M55 148 v24 M43 160 h24" stroke="#1c2340" stroke-width="0"/>
+<path d="M49 154 h12 v12 h-12 Z" fill="none" stroke="#b3261e" stroke-width="1.6"/>
+<text x="110" y="164" font-size="9" fill="#6f6a5c">socket head + Allen key (ثقب سداسي)</text>
+<text x="160" y="192" font-size="9.5" fill="#1c2340" text-anchor="middle">nut على bolt · bolt بثقب ملولب (threaded hole)</text>
+<defs><marker id="parr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker></defs>
+</svg>`;
+  },
+  preload() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">torque → tension → preload</text>
+<rect x="130" y="30" width="24" height="18" rx="3" fill="#8a8f98"/>
+<rect x="139" y="48" width="6" height="80" fill="#b9b3a6"/>
+<rect x="90" y="86" width="140" height="14" fill="#8a8f98" opacity=".8"/>
+<rect x="90" y="104" width="140" height="14" fill="#8a8f98" opacity=".8"/>
+<line x1="100" y1="82" x2="100" y2="70" stroke="#b3261e" stroke-width="2" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<line x1="220" y1="82" x2="220" y2="70" stroke="#b3261e" stroke-width="2" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="160" y="66" font-size="9" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">preload (كبس)</text>
+<line x1="142" y1="50" x2="142" y2="126" stroke="#1e7a4f" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="160" y="140" font-size="9" fill="#1e7a4f" text-anchor="middle">tension بالجسم — البرغي بيتمطّ</text>
+<text x="160" y="162" font-size="9.5" fill="#1c2340" text-anchor="middle">احتكاك يمنع sliding ← لا shear على البرغي</text>
+<text x="160" y="182" font-size="9.5" fill="#6f6a5c" text-anchor="middle">torque wrench يضبط العزم: مشدود كفاية مش over-tightened</text>
+<text x="160" y="200" font-size="9" fill="#6f6a5c" text-anchor="middle">HSFG: preload عالي = قبضة احتكاك</text>
+</svg>`;
+  },
+  washers() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">flat washer</text>
+<circle cx="80" cy="60" r="30" fill="#8a8f98"/>
+<circle cx="80" cy="60" r="12" fill="#fffdf6"/>
+<text x="80" y="108" font-size="9" fill="#6f6a5c" text-anchor="middle">قطر أكبر = spread the load</text>
+<text x="240" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">spring washers</text>
+<path d="M200 50 q20 -18 40 0 q20 18 40 0" stroke="#c9a227" stroke-width="3.4" fill="none"/>
+<text x="240" y="36" font-size="8.5" fill="#6f6a5c" text-anchor="middle">helical</text>
+<path d="M205 84 q17 -14 35 0 q18 14 35 0" stroke="#b8933d" stroke-width="3.4" fill="none" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="240" y="112" font-size="8.5" fill="#6f6a5c" text-anchor="middle">conical — absorb shocks</text>
+<text x="160" y="144" font-size="9.5" fill="#1c2340" text-anchor="middle">الزنبركية بتنضغط وبتظل تدوس ← ما يفك مع الاهتزاز</text>
+<text x="160" y="166" font-size="9" fill="#6f6a5c" text-anchor="middle">المسطحة بتوزّع الضغط عالسطح (distribute pressure)</text>
+<text x="160" y="186" font-size="9" fill="#6f6a5c" text-anchor="middle">بتتحط بين رأس البرغي/الصامولة والقطعة</text>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -879,7 +935,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
