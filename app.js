@@ -437,6 +437,68 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  chainrun() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">running dimensions (من مرجع واحد)</text>
+<line x1="40" y1="50" x2="300" y2="50" stroke="#1c2340" stroke-width="2"/>
+<circle cx="70" cy="50" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<circle cx="150" cy="50" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<circle cx="230" cy="50" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="70" y1="26" x2="70" y2="40" stroke="#b3261e" stroke-width="1.4"/>
+<line x1="150" y1="26" x2="150" y2="40" stroke="#b3261e" stroke-width="1.4"/>
+<line x1="230" y1="26" x2="230" y2="40" stroke="#b3261e" stroke-width="1.4"/>
+<line x1="70" y1="30" x2="150" y2="30" stroke="#b3261e" stroke-width="1"/>
+<line x1="70" y1="24" x2="230" y2="24" stroke="#b3261e" stroke-width="1" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="110" y="22" font-size="8.5" fill="#b3261e">100</text>
+<text x="150" y="14" font-size="8.5" fill="#b3261e">200</text>
+<text x="160" y="70" font-size="9" fill="#6f6a5c" text-anchor="middle">c/c = 100 mm centers · الخطأ ما بيتجمّع</text>
+<text x="160" y="96" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">chain dimensions (سلسلة)</text>
+<line x1="40" y1="130" x2="300" y2="130" stroke="#1c2340" stroke-width="2"/>
+<circle cx="70" cy="130" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<circle cx="150" cy="130" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<circle cx="230" cy="130" r="6" fill="#fffdf6" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="70" y1="108" x2="70" y2="122" stroke="#1e7a4f" stroke-width="1.4"/>
+<line x1="150" y1="108" x2="150" y2="122" stroke="#1e7a4f" stroke-width="1.4"/>
+<line x1="230" y1="108" x2="230" y2="122" stroke="#1e7a4f" stroke-width="1.4"/>
+<line x1="70" y1="112" x2="150" y2="112" stroke="#1e7a4f" stroke-width="1"/>
+<line x1="150" y1="116" x2="230" y2="116" stroke="#1e7a4f" stroke-width="1" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="110" y="106" font-size="8.5" fill="#1e7a4f">100</text>
+<text x="190" y="110" font-size="8.5" fill="#1e7a4f">100</text>
+<text x="160" y="152" font-size="9" fill="#b3261e" text-anchor="middle">كل قياس من اللي قبله — الأخطاء بتتجمّع!</text>
+<text x="160" y="178" font-size="9.5" fill="#1c2340" text-anchor="middle">offset: مسافة عمودية (90°) عن الـ centerline</text>
+<text x="160" y="196" font-size="9" fill="#6f6a5c" text-anchor="middle">centerline = نقطة مرجع (reference point)</text>
+</svg>`;
+  },
+  gridplan() {
+    return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="220" fill="#fffdf6" rx="10"/>
+<line x1="50" y1="30" x2="50" y2="170" stroke="#1c2340" stroke-width="1.2"/>
+<line x1="110" y1="30" x2="110" y2="170" stroke="#1c2340" stroke-width="1.2"/>
+<line x1="170" y1="30" x2="170" y2="170" stroke="#1c2340" stroke-width="1.2"/>
+<line x1="230" y1="30" x2="230" y2="170" stroke="#1c2340" stroke-width="1.2"/>
+<line x1="290" y1="30" x2="290" y2="170" stroke="#1c2340" stroke-width="1.2"/>
+<line x1="30" y1="50" x2="300" y2="50" stroke="#b8933d" stroke-width="1.2"/>
+<line x1="30" y1="110" x2="300" y2="110" stroke="#b8933d" stroke-width="1.2"/>
+<line x1="30" y1="150" x2="300" y2="150" stroke="#b8933d" stroke-width="1.2"/>
+<text x="50" y="24" font-size="10" fill="#1c2340" text-anchor="middle">1</text>
+<text x="110" y="24" font-size="10" fill="#1c2340" text-anchor="middle">2</text>
+<text x="170" y="24" font-size="10" fill="#1c2340" text-anchor="middle">3</text>
+<text x="230" y="24" font-size="10" fill="#1c2340" text-anchor="middle">4</text>
+<text x="290" y="24" font-size="10" fill="#1c2340" text-anchor="middle">5</text>
+<text x="22" y="54" font-size="10" fill="#b8933d" text-anchor="middle">A</text>
+<text x="22" y="114" font-size="10" fill="#b8933d" text-anchor="middle">B</text>
+<text x="22" y="154" font-size="10" fill="#b8933d" text-anchor="middle">C</text>
+<circle cx="110" cy="110" r="7" fill="#c9a227" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="110" y="96" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">عمود B/2</text>
+<rect x="170" y="50" width="60" height="60" fill="none" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 4" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="200" y="44" font-size="9" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">opening (فتحة)</text>
+<line x1="170" y1="50" x2="230" y2="110" stroke="#1e7a4f" stroke-width="1.4" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<line x1="230" y1="50" x2="170" y2="110" stroke="#1e7a4f" stroke-width="1.4" style="opacity:0;animation:fadein 1s 1.1s forwards"/>
+<text x="160" y="192" font-size="9.5" fill="#1c2340" text-anchor="middle">الأخضر: فحص الأقطار (diagonal check) — فيثاغورس</text>
+<text x="160" y="210" font-size="9" fill="#6f6a5c" text-anchor="middle">set out بالمتر الشريط · التعامد الدقيق بـ theodolite</text>
+</svg>`;
+  },
   screwtypes() {
     return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="220" fill="#fffdf6" rx="10"/>
@@ -586,7 +648,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
