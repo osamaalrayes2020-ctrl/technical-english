@@ -437,6 +437,63 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  screwtypes() {
+    return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="220" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">slot head</text>
+<rect x="62" y="26" width="36" height="12" rx="5" fill="#8a8f98"/>
+<line x1="66" y1="32" x2="94" y2="32" stroke="#1c2340" stroke-width="2.5"/>
+<path d="M74 38 h12 l-2 60 h-8 Z" fill="#8a8f98"/>
+<text x="80" y="118" font-size="9" fill="#6f6a5c" text-anchor="middle">شق مستقيم</text>
+<text x="240" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">crosshead</text>
+<rect x="222" y="26" width="36" height="12" rx="5" fill="#8a8f98"/>
+<line x1="226" y1="32" x2="254" y2="32" stroke="#1c2340" stroke-width="2.5"/>
+<line x1="240" y1="27.5" x2="240" y2="36.5" stroke="#1c2340" stroke-width="2.5"/>
+<path d="M234 38 h12 l-2 60 h-8 Z" fill="#8a8f98"/>
+<text x="240" y="118" font-size="9" fill="#6f6a5c" text-anchor="middle">شق X — ثبات أعلى</text>
+<text x="80" y="146" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">self-tapping</text>
+<path d="M74 152 h12 l-2 40 -4 12 -4 -12 Z" fill="#b8933d" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="80" y="214" font-size="8.5" fill="#6f6a5c" text-anchor="middle">بيقص ثقبه بنفسه</text>
+<text x="240" y="146" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">set / grub screw</text>
+<rect x="222" y="152" width="36" height="14" fill="#8a8f98"/>
+<circle cx="240" cy="186" r="12" fill="#d9c9a3" stroke="#1c2340" stroke-width="1"/>
+<line x1="240" y1="166" x2="240" y2="176" stroke="#b3261e" stroke-width="2" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="240" y="214" font-size="8.5" fill="#6f6a5c" text-anchor="middle">يكبس بطرفه = friction</text>
+<text x="160" y="136" font-size="9.5" fill="#6f6a5c" text-anchor="middle">screw بمفك بدون صامولة · bolt مع nut</text>
+</svg>`;
+  },
+  wallplug() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<rect x="0" y="30" width="130" height="140" fill="#b9b3a6"/>
+<text x="60" y="24" font-size="9.5" fill="#6f6a5c" text-anchor="middle">حيط</text>
+<rect x="130" y="80" width="60" height="30" rx="6" fill="#1e7a4f" opacity=".55"/>
+<text x="196" y="98" font-size="9" fill="#1c2340">wall plug</text>
+<line x1="250" y1="95" x2="196" y2="95" stroke="#8a8f98" stroke-width="7" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<path d="M130 78 l8 -6 M130 112 l8 6" stroke="#b3261e" stroke-width="2" fill="none" style="opacity:0;animation:fadein 1s .8s forwards"/>
+<text x="160" y="136" font-size="9.5" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .8s forwards">expand → friction → يقاوم pullout</text>
+<text x="160" y="160" font-size="9.5" fill="#1c2340" text-anchor="middle">expansion anchor: جلبة معدنية تتمدد مع الشد</text>
+<text x="160" y="180" font-size="9.5" fill="#6f6a5c" text-anchor="middle">chemical anchor: قضيب (stud) مثبت بـ epoxy resin للأحمال العالية</text>
+</svg>`;
+  },
+  rivet() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<rect x="40" y="80" width="100" height="12" fill="#8a8f98"/>
+<rect x="40" y="104" width="100" height="12" fill="#8a8f98"/>
+<ellipse cx="90" cy="76" rx="14" ry="7" fill="#c9a227"/>
+<rect x="85" y="76" width="10" height="44" fill="#c9a227"/>
+<text x="90" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">factory head + ساق بثقب</text>
+<rect x="200" y="80" width="100" height="12" fill="#8a8f98"/>
+<rect x="200" y="104" width="100" height="12" fill="#8a8f98"/>
+<ellipse cx="250" cy="76" rx="14" ry="7" fill="#c9a227"/>
+<rect x="245" y="76" width="10" height="40" fill="#c9a227"/>
+<ellipse cx="250" cy="118" rx="13" ry="6" fill="#c9a227" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="250" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">deform → shop head (دائم)</text>
+<text x="160" y="168" font-size="9.5" fill="#1c2340" text-anchor="middle">solid rivet: الطائرات · blind/pop rivet: مسدس، مش للقوة العالية</text>
+<text x="160" y="188" font-size="9.5" fill="#6f6a5c" text-anchor="middle">permanent fastener — ما بينفك بالفك</text>
+</svg>`;
+  },
   woodcats() {
     return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="210" fill="#fffdf6" rx="10"/>
@@ -529,7 +586,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
