@@ -437,6 +437,70 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  woodcats() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">deciduous → hardwood</text>
+<rect x="74" y="70" width="10" height="50" fill="#8a6d3b"/>
+<circle cx="79" cy="52" r="30" fill="#1e7a4f" opacity=".85"/>
+<path d="M60 90 q6 10 2 16 M96 88 q-4 10 0 16 M79 92 q2 12 -3 18" stroke="#c9a227" stroke-width="2" fill="none" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="80" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">بتسقط أوراقها بالخريف</text>
+<text x="240" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">coniferous → softwood</text>
+<rect x="234" y="78" width="10" height="42" fill="#8a6d3b"/>
+<path d="M239 30 L214 78 L264 78 Z" fill="#1e7a4f" opacity=".9"/>
+<path d="M239 44 L208 92 L270 92 Z" fill="#1e7a4f" opacity=".7" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="240" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">خضرا طول السنة · تنمو بسرعة</text>
+<text x="160" y="168" font-size="10" fill="#1c2340" text-anchor="middle">solid wood = قطعة منشرة (grain + knots سليمة)</text>
+<text x="160" y="188" font-size="10" fill="#6f6a5c" text-anchor="middle">engineered wood = طبقات أو جزيئات ملزوقة براتنج</text>
+</svg>`;
+  },
+  woodmill() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<ellipse cx="46" cy="52" rx="26" ry="20" fill="#8a6d3b"/>
+<ellipse cx="46" cy="52" rx="18" ry="13" fill="#d9c9a3"/>
+<ellipse cx="46" cy="52" rx="9" ry="6" fill="#b8933d"/>
+<text x="46" y="92" font-size="9" fill="#6f6a5c" text-anchor="middle">جذع</text>
+<circle cx="120" cy="52" r="22" fill="#8a8f98" stroke="#1c2340" stroke-width="1.5"/>
+<circle cx="120" cy="52" r="4" fill="#1c2340"/>
+<path d="M120 30 L124 46 L138 36 L128 50 L142 52 L128 54 L138 68 L124 58 L120 74 L116 58 L102 68 L112 54 L98 52 L112 50 L102 36 L116 46 Z" fill="#fffdf6" opacity=".55"/>
+<text x="120" y="92" font-size="9" fill="#6f6a5c" text-anchor="middle">circular saw بالمنشرة</text>
+<rect x="180" y="34" width="120" height="16" fill="#c9a227" opacity=".8"/>
+<path d="M180 50 h120" stroke="#1c2340" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="240" y="66" font-size="9" fill="#6f6a5c" text-anchor="middle">rough-sawn · خشن</text>
+<rect x="180" y="80" width="120" height="16" fill="#c9a227"/>
+<line x1="180" y1="96" x2="300" y2="96" stroke="#1c2340" stroke-width="1.5"/>
+<text x="240" y="110" font-size="9" fill="#6f6a5c" text-anchor="middle">planed · ناعم للظاهر</text>
+<text x="160" y="140" font-size="10" fill="#1c2340" text-anchor="middle">stress-graded: ماكينة (mechanically) أو مفتّش (visually)</text>
+<text x="160" y="160" font-size="10" fill="#6f6a5c" text-anchor="middle">المفتّش بيبص على مواقع العقد (knots) — نقاط الضعف</text>
+<text x="160" y="182" font-size="9.5" fill="#6f6a5c" text-anchor="middle">stress grade = قيمة قوة معيارية لحسابات التصميم</text>
+</svg>`;
+  },
+  plywood() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">plywood: عروق كل طبقة 90° عن جارتها</text>
+<rect x="60" y="30" width="200" height="14" fill="#c9a227"/>
+<line x1="80" y1="37" x2="240" y2="37" stroke="#1c2340" stroke-width="1.5" marker-end="url(#parr)"/>
+<rect x="60" y="46" width="200" height="14" fill="#b8933d"/>
+<line x1="150" y1="50" x2="170" y2="56" stroke="#1c2340" stroke-width="1.5"/>
+<line x1="170" y1="50" x2="150" y2="56" stroke="#1c2340" stroke-width="1.5"/>
+<rect x="60" y="62" width="200" height="14" fill="#c9a227" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<line x1="80" y1="69" x2="240" y2="69" stroke="#1c2340" stroke-width="1.5"/>
+<rect x="60" y="78" width="200" height="14" fill="#b8933d" style="opacity:0;animation:fadein 1s .7s forwards"/>
+<line x1="150" y1="82" x2="170" y2="88" stroke="#1c2340" stroke-width="1.5"/>
+<line x1="170" y1="82" x2="150" y2="88" stroke="#1c2340" stroke-width="1.5"/>
+<text x="270" y="60" font-size="9" fill="#6f6a5c">plies</text>
+<text x="160" y="114" font-size="9.5" fill="#6f6a5c" text-anchor="middle">أي شرخ ببلّش باتجاه، الطبقة اللي تحته بتوقّفه</text>
+<text x="160" y="140" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">glulam: طبقات ملزوقة = جسر كبير</text>
+<rect x="50" y="150" width="220" height="8" fill="#c9a227"/>
+<rect x="50" y="160" width="220" height="8" fill="#b8933d"/>
+<rect x="50" y="170" width="220" height="8" fill="#c9a227" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<path d="M60 196 q100 -14 200 0" stroke="#6f6a5c" stroke-width="1.4" fill="none" marker-end="url(#parr)"/>
+<text x="160" y="208" font-size="9" fill="#6f6a5c" text-anchor="middle">بيحمل أحمال المباني الكبيرة (beams)</text>
+<defs><marker id="parr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#6f6a5c"/></marker></defs>
+</svg>`;
+  },
   weldtypes() {
     return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="240" fill="#fffdf6" rx="10"/>
@@ -465,7 +529,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
