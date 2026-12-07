@@ -437,6 +437,47 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  demandcurve() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">الطلب على الكهربا خلال اليوم</text>
+<line x1="40" y1="170" x2="40" y2="30" stroke="#1c2340" stroke-width="1.4"/>
+<line x1="40" y1="170" x2="300" y2="170" stroke="#1c2340" stroke-width="1.4"/>
+<line x1="40" y1="52" x2="300" y2="52" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="64" y="48" font-size="9" fill="#b3261e">capacity</text>
+<path d="M40 130 L90 118 L130 96 L170 70 L210 58 L250 84 L300 140" stroke="#1e7a4f" stroke-width="2.4" fill="none" style="stroke-dasharray:400;stroke-dashoffset:400;animation:dash 2s .3s forwards"/>
+<circle cx="210" cy="58" r="4" fill="#c9a227" style="opacity:0;animation:fadein 1s 1.6s forwards"/>
+<text x="212" y="44" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s 1.6s forwards">peak (مسا)</text>
+<rect x="40" y="52" width="260" height="88" fill="#c9a227" opacity=".12" style="opacity:0;animation:fadein 1s 2s forwards"/>
+<text x="160" y="152" font-size="9" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s 2s forwards">spare capacity — أغلب اليوم سعة فاضية</text>
+<text x="60" y="186" font-size="9" fill="#6f6a5c">ليل (off-peak)</text>
+<text x="240" y="186" font-size="9" fill="#6f6a5c">ضهر</text>
+<text x="160" y="202" font-size="9.5" fill="#1c2340" text-anchor="middle">fluctuates: الطلب بيتقلب · peak = ضعف off-peak</text>
+<defs><style>@keyframes dash{to{stroke-dashoffset:0}}</style></defs>
+</svg>`;
+  },
+  effloss() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<rect x="20" y="40" width="70" height="36" rx="6" fill="#8a8f98"/>
+<text x="55" y="56" font-size="9.5" fill="#fff" text-anchor="middle">محطة</text>
+<text x="55" y="68" font-size="9.5" fill="#fff" text-anchor="middle">input 100</text>
+<line x1="90" y1="58" x2="220" y2="58" stroke="#1c2340" stroke-width="2.4"/>
+<path d="M120 50 l14 8 -14 8 M160 50 l14 8 -14 8" stroke="#b3261e" stroke-width="1.6" fill="none" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="155" y="44" font-size="9" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .5s forwards">loss 7% (حرارة)</text>
+<rect x="220" y="40" width="70" height="36" rx="6" fill="#c9a227"/>
+<text x="255" y="56" font-size="9.5" fill="#1c2340" text-anchor="middle">بيتك</text>
+<text x="255" y="68" font-size="9.5" fill="#1c2340" text-anchor="middle">output 93</text>
+<text x="160" y="100" font-size="9.5" fill="#1c2340" text-anchor="middle">input − output = loss ≈ 7% بالخطوط والمحولات</text>
+<text x="160" y="124" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">ألواح شمسية (PV) على السطح</text>
+<rect x="60" y="136" width="90" height="24" rx="4" fill="#1e7a4f" opacity=".7"/>
+<text x="105" y="151" font-size="9.5" fill="#fff" text-anchor="middle">توليد محلي</text>
+<line x1="150" y1="148" x2="230" y2="148" stroke="#1e7a4f" stroke-width="2" style="opacity:0;animation:fadein 1s .7s forwards"/>
+<text x="190" y="142" font-size="9" fill="#1e7a4f" text-anchor="middle" style="opacity:0;animation:fadein 1s .7s forwards">gain 7%</text>
+<text x="160" y="182" font-size="9.5" fill="#6f6a5c" text-anchor="middle">surplus → fed into الشبكة · عجز → taken from الشبكة</text>
+<text x="160" y="200" font-size="9" fill="#6f6a5c" text-anchor="middle">استهلاك واطي = net producer</text>
+</svg>`;
+  },
   chainrun() {
     return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="210" fill="#fffdf6" rx="10"/>
@@ -648,7 +689,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
