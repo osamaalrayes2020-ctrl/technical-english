@@ -437,6 +437,53 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  matclass() {
+    return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="230" fill="#fffdf6" rx="10"/>
+<rect x="110" y="10" width="100" height="24" rx="6" fill="#1c2340"/>
+<text x="160" y="26" font-size="9.5" fill="#fffdf6" text-anchor="middle">مواد هندسية</text>
+<rect x="20" y="52" width="80" height="22" rx="6" fill="#c9a227"/>
+<text x="60" y="67" font-size="9.5" fill="#1c2340" text-anchor="middle">metals معادن</text>
+<rect x="220" y="52" width="80" height="22" rx="6" fill="#8a8f98"/>
+<text x="260" y="67" font-size="9.5" fill="#1c2340" text-anchor="middle">non-metals</text>
+<rect x="10" y="88" width="64" height="20" rx="6" fill="#b8933d" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="42" y="102" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">ferrous</text>
+<rect x="82" y="88" width="72" height="20" rx="6" fill="#b8933d" opacity=".6" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="118" y="102" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .5s forwards">non-ferrous</text>
+<text x="260" y="88" font-size="8.5" fill="#6f6a5c" text-anchor="middle">C · Si</text>
+<text x="160" y="132" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">التركيب الكيميائي</text>
+<rect x="12" y="142" width="92" height="46" rx="8" fill="#1e7a4f" opacity=".5"/>
+<text x="58" y="160" font-size="9.5" fill="#1c2340" text-anchor="middle" font-weight="bold">elements</text>
+<text x="58" y="176" font-size="8.5" fill="#1c2340" text-anchor="middle">نقية — Fe · C · Al</text>
+<rect x="114" y="142" width="92" height="46" rx="8" fill="#b3261e" opacity=".45" style="opacity:0;animation:fadein 1s .7s forwards"/>
+<text x="160" y="160" font-size="9.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .7s forwards">compounds</text>
+<text x="160" y="176" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .7s forwards">متحدة كيميائيًا H2O</text>
+<rect x="216" y="142" width="92" height="46" rx="8" fill="#c9a227" opacity=".7" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="262" y="160" font-size="9.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .9s forwards">mixtures</text>
+<text x="262" y="176" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">مخلوطة — alloys</text>
+<text x="160" y="212" font-size="9" fill="#6f6a5c" text-anchor="middle">steel = mixture (سبيكة Fe+C) مش عنصر مش مركّب</text>
+</svg>`;
+  },
+  composite() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">composite = matrix + reinforcement</text>
+<rect x="30" y="34" width="120" height="70" rx="6" fill="#d9c9a3" stroke="#8a6d3b" stroke-width="1.2"/>
+<line x1="40" y1="48" x2="140" y2="52" stroke="#b3261e" stroke-width="2"/>
+<line x1="42" y1="66" x2="138" y2="62" stroke="#b3261e" stroke-width="2"/>
+<line x1="40" y1="84" x2="140" y2="88" stroke="#b3261e" stroke-width="2"/>
+<text x="90" y="118" font-size="9" fill="#6f6a5c" text-anchor="middle">طين + قش (أقدم مركّب)</text>
+<rect x="170" y="34" width="120" height="70" rx="6" fill="#8a8f98" opacity=".6" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<line x1="180" y1="50" x2="280" y2="50" stroke="#1c2340" stroke-width="3" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<line x1="180" y1="68" x2="280" y2="68" stroke="#1c2340" stroke-width="3" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<line x1="180" y1="86" x2="280" y2="86" stroke="#1c2340" stroke-width="3" style="opacity:0;animation:fadein 1s .8s forwards"/>
+<text x="230" y="118" font-size="9" fill="#6f6a5c" text-anchor="middle" style="opacity:0;animation:fadein 1s .8s forwards">خرسانة + حديد تسليح</text>
+<text x="160" y="146" font-size="9.5" fill="#1c2340" text-anchor="middle">GRP = قالب بلاستيك + ألياف زجاج</text>
+<text x="160" y="166" font-size="9.5" fill="#6f6a5c" text-anchor="middle">حديد وخرسانة: نفس معامل التمدد الحراري</text>
+<text x="160" y="186" font-size="9.5" fill="#b3261e" text-anchor="middle">ألمنيوم؟ تمدد مختلف → disintegrate</text>
+<text x="160" y="204" font-size="9" fill="#6f6a5c" text-anchor="middle">carbon-fiber: aerospace و Formula 1</text>
+</svg>`;
+  },
   briefcards() {
     return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="220" fill="#fffdf6" rx="10"/>
@@ -832,7 +879,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
