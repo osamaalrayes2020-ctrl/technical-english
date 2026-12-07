@@ -1,5 +1,5 @@
 /* Technical English — service worker. Cache prefix te- (scoped; never touch other apps' caches). */
-const CACHE = 'te-v1';
+const CACHE = 'te-v2';
 const AC = 'te-audio';
 const ASSETS = [
   './',

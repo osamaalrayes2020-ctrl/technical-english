@@ -93,7 +93,11 @@ function dictFor(ch) {
 function lookup(dict, w) {
   const k = w.toLowerCase().replace(/[^a-z’'\- ]/g, '').trim();
   if (dict[k]) return dict[k];
-  for (const key in dict) if (key.includes(' ') && key === k) return dict[key];
+  // plural / 3rd-person fallbacks: loads->load, stretches->stretch, forces->force
+  const tries = [k.replace(/s$/, ''), k.replace(/es$/, ''), k.replace(/ies$/, 'y'), k.replace(/(s|es)$/, '') + 'e'];
+  for (const t of tries) if (t && dict[t]) return dict[t];
+  // word inside a multiword key: "stressed" -> "stress"
+  for (const t of tries) if (t) for (const key in dict) if (key.split(' ').includes(t)) return dict[key];
   return null;
 }
 function showSheet(item, raw) {
