@@ -546,6 +546,64 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <defs><marker id="parr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker><marker id="parr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker></defs>
 </svg>`;
   },
+  drawscale() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">المقياس: حجم الرسم نسبة للحقيقة</text>
+<rect x="40" y="34" width="240" height="10" fill="#8a8f98"/>
+<text x="160" y="30" font-size="9" fill="#6f6a5c" text-anchor="middle">جسم حقيقي 100 مم</text>
+<rect x="40" y="66" width="24" height="10" fill="#b3261e"/>
+<text x="76" y="75" font-size="9" fill="#b3261e">1:10 ← 10 مم عالرسم (GA)</text>
+<rect x="40" y="92" width="120" height="10" fill="#1e7a4f"/>
+<text x="172" y="101" font-size="9" fill="#1e7a4f">1:5 ← مقياس كبير (detail)</text>
+<rect x="40" y="118" width="240" height="10" fill="#c9a227" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="160" y="142" font-size="9" fill="#b8933d" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">1:1 = actual size · 2:1 = مكبّر ضعفين</text>
+<text x="160" y="170" font-size="9.5" fill="#1c2340" text-anchor="middle">GA بناية 1:100 · detail قطعة 1:5 أو 1:2</text>
+<text x="160" y="188" font-size="9" fill="#6f6a5c" text-anchor="middle">schematic: مبسّط بلا أحجام (دوائر كهربا، شبكات مواسير)</text>
+</svg>`;
+  },
+  viewtypes() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">plan من فوق</text>
+<rect x="40" y="28" width="80" height="56" fill="#b9b3a6" stroke="#1c2340"/>
+<line x1="40" y1="56" x2="120" y2="56" stroke="#1c2340" stroke-width="1"/>
+<text x="240" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">elevation من الجنب</text>
+<rect x="196" y="34" width="88" height="50" fill="#8a8f98" stroke="#1c2340"/>
+<rect x="228" y="54" width="24" height="30" fill="#fffdf6" stroke="#1c2340"/>
+<text x="80" y="112" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">section مقطع</text>
+<rect x="40" y="122" width="80" height="52" fill="#b9b3a6" stroke="#1c2340"/>
+<line x1="78" y1="122" x2="78" y2="174" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="86" y="138" width="26" height="20" fill="#c9a227" stroke="#1c2340"/>
+<text x="80" y="190" font-size="8.5" fill="#6f6a5c" text-anchor="middle">قصّة بتكشف valve جوا</text>
+<text x="240" y="112" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">exploded متفكك</text>
+<rect x="206" y="122" width="26" height="52" fill="#8a8f98" stroke="#1c2340"/>
+<rect x="240" y="130" width="14" height="36" fill="#c9a227" stroke="#1c2340" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<circle cx="268" cy="148" r="7" fill="#b3261e" style="opacity:0;animation:fadein 1s .8s forwards"/>
+<line x1="232" y1="148" x2="262" y2="148" stroke="#6f6a5c" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="240" y="190" font-size="8.5" fill="#6f6a5c" text-anchor="middle">قطع متباعدة بترتيب التركيب</text>
+</svg>`;
+  },
+  proj3d() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">oblique منحرف</text>
+<rect x="46" y="62" width="62" height="62" fill="#b9b3a6" stroke="#1c2340"/>
+<line x1="46" y1="62" x2="68" y2="40" stroke="#1c2340"/>
+<line x1="108" y1="62" x2="130" y2="40" stroke="#1c2340"/>
+<line x1="108" y1="124" x2="130" y2="102" stroke="#1c2340"/>
+<rect x="68" y="40" width="62" height="62" fill="#8a8f98" stroke="#1c2340"/>
+<text x="80" y="146" font-size="8.5" fill="#6f6a5c" text-anchor="middle">وجه قدام + خطوط 45°</text>
+<text x="240" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">isometric متساوي القياس</text>
+<path d="M240 40 L276 62 L276 124 L240 146 L204 124 L204 62 Z" fill="none" stroke="#1c2340"/>
+<path d="M240 40 L240 82 L204 62" fill="#b9b3a6" stroke="#1c2340"/>
+<path d="M240 82 L276 62 L240 40 Z" fill="#c9a227" stroke="#1c2340"/>
+<path d="M240 82 L240 146 L204 124 L204 62 Z" fill="#8a8f98" stroke="#1c2340"/>
+<path d="M240 82 L276 62 L276 124 L240 146 Z" fill="#b9b3a6" stroke="#1c2340"/>
+<text x="240" y="164" font-size="8.5" fill="#6f6a5c" text-anchor="middle">زاوية قدام + خطوط 30°</text>
+<text x="160" y="192" font-size="9.5" fill="#1c2340" text-anchor="middle">الاثنين 3D ← أوضح من واجهات ومقاطع 2D</text>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -988,7 +1046,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
