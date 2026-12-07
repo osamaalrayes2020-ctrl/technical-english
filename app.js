@@ -437,6 +437,61 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  steelgrades() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<text x="160" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">نسبة الكربون بالصلب الكربوني</text>
+<line x1="30" y1="150" x2="300" y2="150" stroke="#1c2340" stroke-width="1.6"/>
+<rect x="30" y="120" width="58" height="30" fill="#1e7a4f" opacity=".75"/>
+<text x="59" y="112" font-size="9.5" fill="#1c2340" text-anchor="middle">mild ≤0.3%</text>
+<rect x="88" y="104" width="58" height="46" fill="#b8933d" opacity=".85" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="117" y="96" font-size="9.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .4s forwards">medium 0.3-0.6%</text>
+<rect x="146" y="84" width="100" height="66" fill="#b3261e" opacity=".8" style="opacity:0;animation:fadein 1s .8s forwards"/>
+<text x="196" y="76" font-size="9.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .8s forwards">high 0.6-1.4%</text>
+<text x="160" y="172" font-size="9.5" fill="#6f6a5c" text-anchor="middle">mild = الأكثر استخدامًا (تسليح/أبواب) · high = أدوات قص</text>
+<text x="160" y="190" font-size="9.5" fill="#1c2340" text-anchor="middle">كل ما زاد الكربون (C) بالحديد (Fe) = أصلب وأقل لدونة</text>
+</svg>`;
+  },
+  alloyfamily() {
+    return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="220" fill="#fffdf6" rx="10"/>
+<text x="160" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">alloy steels = Fe + C + معادن سبائكية</text>
+<rect x="20" y="34" width="130" height="70" rx="8" fill="#8a8f98" opacity=".55"/>
+<text x="85" y="52" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold">low alloy</text>
+<text x="85" y="68" font-size="9" fill="#1c2340" text-anchor="middle">≥90% Fe · لحد 10% إضافات</text>
+<text x="85" y="84" font-size="8.5" fill="#1c2340" text-anchor="middle">Cr Ni Mn Mo V</text>
+<rect x="170" y="34" width="130" height="70" rx="8" fill="#8a8f98" opacity=".55" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="235" y="52" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .3s forwards">HSLA</text>
+<text x="235" y="68" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">قوة عالية · أقل من 2% إضافات</text>
+<rect x="20" y="120" width="130" height="70" rx="8" fill="#c9a227" opacity=".7" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="85" y="138" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .6s forwards">stainless</text>
+<text x="85" y="154" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">كروم (+نيكل)</text>
+<text x="85" y="170" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">do not rust</text>
+<rect x="170" y="120" width="130" height="70" rx="8" fill="#b3261e" opacity=".6" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="235" y="138" font-size="10" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .9s forwards">tool / high-speed</text>
+<text x="235" y="154" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">tungsten + cobalt</text>
+<text x="235" y="170" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">ريش ثقب سخنة</text>
+<text x="160" y="210" font-size="9" fill="#6f6a5c" text-anchor="middle">carbon steel كمان alloy تقنيًا — التسمية للشائع بس</text>
+</svg>`;
+  },
+  rustlayers() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">aluminum (Al)</text>
+<rect x="30" y="60" width="100" height="60" fill="#8a8f98"/>
+<rect x="30" y="56" width="100" height="6" fill="#1e7a4f"/>
+<text x="80" y="48" font-size="9" fill="#1e7a4f" text-anchor="middle">طبقة أكسيد صلبة = درع</text>
+<text x="80" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">بيوقّف الأكسدة — ما بيتعمّق</text>
+<text x="240" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">mild steel (Fe+C)</text>
+<rect x="190" y="60" width="100" height="60" fill="#8a8f98"/>
+<path d="M190 60 h100 v8 q-25 -6 -50 0 q-25 6 -50 0 Z" fill="#b3261e" opacity=".75"/>
+<path d="M200 50 l8 8 M240 46 l-6 10 M270 50 l-10 8" stroke="#b3261e" stroke-width="1.6" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="240" y="44" font-size="9" fill="#b3261e" text-anchor="middle">صدأ بيتقشّر (comes off)</text>
+<text x="240" y="140" font-size="9" fill="#6f6a5c" text-anchor="middle">طبقة جديدة بتتكوّن وتاكل لجوا</text>
+<text x="160" y="172" font-size="9.5" fill="#1c2340" text-anchor="middle">corrosion: Fe + O2 → iron oxide (rust)</text>
+<text x="160" y="192" font-size="9" fill="#6f6a5c" text-anchor="middle">eating into = التآكل بيتعمّق بالمعدن تدريجيًا</text>
+</svg>`;
+  },
   demandcurve() {
     return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="210" fill="#fffdf6" rx="10"/>
@@ -689,7 +744,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
