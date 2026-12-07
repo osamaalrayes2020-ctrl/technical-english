@@ -259,9 +259,53 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <path d="M156 206 L164 212 L156 218" stroke="#b3261e" stroke-width="2" fill="none"/>
 <text x="160" y="236" font-size="10" fill="#6f6a5c" text-anchor="middle">shear = قصّ مفاجئ · torsion = كسر أو قصّ</text>
 </svg>`;
+  },
+  equilibrium() {
+    return `<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="170" fill="#fffdf6" rx="10"/>
+<rect x="120" y="62" width="80" height="34" rx="4" fill="#b8933d"/>
+<line x1="160" y1="18" x2="160" y2="54" stroke="#b3261e" stroke-width="4" marker-end="url(#ah3)" style="stroke-dasharray:40;stroke-dashoffset:40;animation:drawline 1s ease forwards"/>
+<text x="172" y="34" font-size="11" fill="#b3261e" font-family="Georgia">load</text>
+<line x1="160" y1="142" x2="160" y2="104" stroke="#1e7a4f" stroke-width="4" marker-end="url(#ah3)" style="stroke-dasharray:40;stroke-dashoffset:40;animation:drawline 1s .5s ease forwards"/>
+<text x="172" y="132" font-size="11" fill="#1e7a4f" font-family="Georgia">reaction</text>
+<line x1="90" y1="100" x2="230" y2="100" stroke="#1c2340" stroke-width="2.5"/>
+<text x="160" y="160" font-size="11.5" fill="#6f6a5c" text-anchor="middle">load = reaction → equilibrium → ما في حركة</text>
+<defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="currentColor"/></marker></defs>
+</svg>`;
+  },
+  cog() {
+    return `<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="170" fill="#fffdf6" rx="10"/>
+<rect x="30" y="46" width="80" height="80" rx="6" fill="#b8933d" opacity=".85"/>
+<circle cx="70" cy="86" r="5" fill="#b3261e"/>
+<text x="70" y="144" font-size="10.5" fill="#6f6a5c" text-anchor="middle">inside — داخل الجسم</text>
+<circle cx="210" cy="86" r="40" fill="none" stroke="#b8933d" stroke-width="14" opacity=".85"/>
+<circle cx="210" cy="86" r="5" fill="#b3261e"/>
+<text x="210" y="144" font-size="10.5" fill="#6f6a5c" text-anchor="middle">outside — برّا الجسم (حلقة)</text>
+<text x="160" y="22" font-size="12" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">centre of gravity</text>
+</svg>`;
+  },
+  truss() {
+    const tri=(x,y,s2,fill)=>`<polygon points="${x},${y} ${x+s2},${y} ${x+s2/2},${y-s2*0.87}" fill="none" stroke="#1c2340" stroke-width="4"/>`;
+    return `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="190" fill="#fffdf6" rx="10"/>
+<g style="stroke-dasharray:400;stroke-dashoffset:400;animation:drawline 2s ease forwards">
+<line x1="30" y1="150" x2="290" y2="150" stroke="#1c2340" stroke-width="4"/>
+<line x1="30" y1="150" x2="95" y2="60" stroke="#b8933d" stroke-width="4"/>
+<line x1="95" y1="60" x2="160" y2="150" stroke="#b8933d" stroke-width="4"/>
+<line x1="160" y1="150" x2="225" y2="60" stroke="#b8933d" stroke-width="4"/>
+<line x1="225" y1="60" x2="290" y2="150" stroke="#b8933d" stroke-width="4"/>
+<line x1="95" y1="60" x2="225" y2="60" stroke="#b8933d" stroke-width="4"/>
+</g>
+<circle cx="30" cy="150" r="4.5" fill="#c9a227"/><circle cx="160" cy="150" r="4.5" fill="#c9a227"/><circle cx="290" cy="150" r="4.5" fill="#c9a227"/><circle cx="95" cy="60" r="4.5" fill="#c9a227"/><circle cx="225" cy="60" r="4.5" fill="#c9a227"/>
+<text x="160" y="30" font-size="12" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">truss — مثلثات صلبة</text>
+<text x="62" y="110" font-size="10" fill="#1e7a4f">tie (شد)</text>
+<text x="222" y="110" font-size="10" fill="#b3261e">strut (ضغط)</text>
+<text x="160" y="176" font-size="10.5" fill="#6f6a5c" text-anchor="middle">الدوائر الذهبية = pin joints · الوصلة الملحومة الثابتة = rigid joint</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
