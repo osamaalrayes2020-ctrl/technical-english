@@ -375,9 +375,55 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <rect x="60" y="196" width="200" height="7" rx="3" fill="#bcd7e8" style="opacity:0;animation:fadein 1s .3s forwards"/>
 <text x="160" y="232" font-size="9.5" fill="#6f6a5c" text-anchor="middle">الزجاج المنصهر يطفو على القصدير المنصهر = ألواح مسطحة</text>
 </svg>`;
+  },
+  dims() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<g style="opacity:0;animation:fadein 1s .2s forwards">
+<ellipse cx="160" cy="100" rx="88" ry="16" fill="#1c2340"/>
+<path d="M120 96 L60 78 L64 90 L120 104 Z" fill="#1c2340"/>
+<path d="M120 104 L60 122 L64 110 L120 96 Z" fill="#1c2340" transform="translate(0,0)"/>
+<path d="M228 92 L252 76 L252 96 Z" fill="#1c2340"/>
+<path d="M246 82 L254 66 L258 84 Z" fill="#1c2340"/>
+<circle cx="76" cy="100" r="4" fill="#1c2340"/>
+</g>
+<line x1="64" y1="140" x2="252" y2="140" stroke="#c9a227" stroke-width="2" style="stroke-dasharray:200;stroke-dashoffset:200;animation:drawline 1.4s .4s ease forwards"/>
+<line x1="64" y1="60" x2="64" y2="140" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="252" y1="60" x2="252" y2="140" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="158" y="156" font-size="10" fill="#1c2340" text-anchor="middle">overall length (nose→tail)</text>
+<line x1="60" y1="46" x2="262" y2="46" stroke="#b3261e" stroke-width="2" style="stroke-dasharray:210;stroke-dashoffset:210;animation:drawline 1.4s .8s ease forwards"/>
+<text x="160" y="40" font-size="10" fill="#b3261e" text-anchor="middle">wingspan (wingtip→wingtip)</text>
+<line x1="286" y1="60" x2="286" y2="118" stroke="#1e7a4f" stroke-width="2"/>
+<text x="292" y="92" font-size="9" fill="#1e7a4f">height</text>
+<text x="160" y="186" font-size="10" fill="#6f6a5c" text-anchor="middle">خطوط القياس = planes وهمية لامسة الأطراف (strike)</text>
+<text x="160" y="202" font-size="9.5" fill="#6f6a5c" text-anchor="middle">fuselage width خارجي · cabin width داخلي = الخارجي − السماكات</text>
+</svg>`;
+  },
+  levelplumb() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="20" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">level ✓</text>
+<rect x="30" y="30" width="100" height="14" rx="3" fill="#b8933d"/>
+<line x1="20" y1="52" x2="140" y2="52" stroke="#1c2340" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="80" y="68" font-size="9.5" fill="#6f6a5c" text-anchor="middle">أفقي + مستوٍ</text>
+<text x="240" y="20" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">flat but inclined</text>
+<rect x="186" y="34" width="100" height="14" rx="3" fill="#b8933d" transform="rotate(12 236 41)"/>
+<line x1="180" y1="66" x2="300" y2="66" stroke="#1c2340" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="240" y="82" font-size="9.5" fill="#6f6a5c" text-anchor="middle">مستوٍ بس مائل — مش level</text>
+<text x="80" y="112" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">plumb ✓</text>
+<rect x="66" y="122" width="16" height="66" fill="#1c2340"/>
+<line x1="98" y1="116" x2="98" y2="196" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="98" cy="192" r="5" fill="#c9a227"/>
+<text x="80" y="204" font-size="9.5" fill="#6f6a5c" text-anchor="middle">عمودي تمامًا</text>
+<text x="228" y="112" font-size="11" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">out of plumb ✗</text>
+<rect x="214" y="122" width="16" height="66" fill="#1c2340" transform="rotate(7 222 155)"/>
+<line x1="252" y1="116" x2="252" y2="196" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="252" cy="192" r="5" fill="#c9a227"/>
+<text x="228" y="204" font-size="9.5" fill="#6f6a5c" text-anchor="middle">مائل عن خيط الشاقول</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
