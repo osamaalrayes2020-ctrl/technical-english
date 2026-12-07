@@ -303,9 +303,43 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="222" y="110" font-size="10" fill="#b3261e">strut (ضغط)</text>
 <text x="160" y="176" font-size="10.5" fill="#6f6a5c" text-anchor="middle">الدوائر الذهبية = pin joints · الوصلة الملحومة الثابتة = rigid joint</text>
 </svg>`;
+  },
+  mixdesign() {
+    return `<svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="185" fill="#fffdf6" rx="10"/>
+<text x="160" y="22" font-size="12.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">1 : 2 : 4 mix</text>
+<g style="opacity:0;animation:fadein 1s .2s forwards">
+<rect x="40" y="40" width="40" height="60" fill="#8a8f98"/>
+<rect x="80" y="40" width="80" height="60" fill="#d9c49a"/>
+<rect x="160" y="40" width="160" height="60" fill="#b8933d"/>
+</g>
+<text x="60" y="74" font-size="10" fill="#fff" text-anchor="middle">cement 1</text>
+<text x="120" y="74" font-size="10" fill="#1c2340" text-anchor="middle">sand 2</text>
+<text x="240" y="74" font-size="10" fill="#fff" text-anchor="middle">gravel 4</text>
+<text x="60" y="118" font-size="10" fill="#6f6a5c" text-anchor="middle">أسمنت</text>
+<text x="120" y="118" font-size="10" fill="#6f6a5c" text-anchor="middle">رمل</text>
+<text x="240" y="118" font-size="10" fill="#6f6a5c" text-anchor="middle">حصى</text>
+<text x="160" y="146" font-size="11" fill="#b3261e" text-anchor="middle">water-cement ratio: أقل مي = مقاومة أعلى</text>
+<text x="160" y="166" font-size="10.5" fill="#6f6a5c" text-anchor="middle">plasticizer = سيولة بدون مي زايدة · retarder = وقت أطول للصب</text>
+</svg>`;
+  },
+  prestress() {
+    return `<svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="185" fill="#fffdf6" rx="10"/>
+<text x="160" y="20" font-size="12.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">prestressing</text>
+<line x1="20" y1="52" x2="300" y2="52" stroke="#1c2340" stroke-width="3.5"/>
+<line x1="20" y1="52" x2="4" y2="52" stroke="#c9a227" stroke-width="3.5" marker-end="url(#ah2)"/>
+<line x1="300" y1="52" x2="316" y2="52" stroke="#c9a227" stroke-width="3.5" marker-end="url(#ah2)"/>
+<text x="160" y="42" font-size="10" fill="#6f6a5c" text-anchor="middle">1. شد الحديد بالماكينة قبل الصب</text>
+<rect x="60" y="80" width="200" height="34" rx="5" fill="#8a8f98" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<line x1="66" y1="97" x2="254" y2="97" stroke="#c9a227" stroke-width="3" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="160" y="130" font-size="10" fill="#6f6a5c" text-anchor="middle">2. صب الخرسانة حوالين الحديد المشدود</text>
+<text x="160" y="152" font-size="10" fill="#1e7a4f" text-anchor="middle">3. بعد الشك: الحديد trapped in tension ← مقاومة انحناء أعلى</text>
+<text x="160" y="172" font-size="10.5" fill="#6f6a5c" text-anchor="middle">in-situ = بالموقع · precast = بالمصنع</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
