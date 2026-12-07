@@ -604,6 +604,51 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="192" font-size="9.5" fill="#1c2340" text-anchor="middle">الاثنين 3D ← أوضح من واجهات ومقاطع 2D</text>
 </svg>`;
   },
+  polychain() {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="200" fill="#fffdf6" rx="10"/>
+<text x="80" y="20" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">جزيء مي H2O</text>
+<circle cx="80" cy="46" r="9" fill="#b3261e"/>
+<circle cx="62" cy="62" r="5.4" fill="#8a8f98"/>
+<circle cx="98" cy="62" r="5.4" fill="#8a8f98"/>
+<text x="80" y="82" font-size="8.5" fill="#6f6a5c" text-anchor="middle">3 ذرات فقط</text>
+<text x="225" y="20" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">polymer = سلاسل طويلة</text>
+<path d="M150 55 q12 -14 24 0 q12 14 24 0 q12 -14 24 0 q12 14 24 0 q12 -14 24 0" stroke="#1e7a4f" stroke-width="2" fill="none"/>
+<circle cx="150" cy="55" r="4.6" fill="#c9a227"/><circle cx="174" cy="55" r="4.6" fill="#c9a227"/><circle cx="198" cy="55" r="4.6" fill="#c9a227"/><circle cx="222" cy="55" r="4.6" fill="#c9a227"/><circle cx="246" cy="55" r="4.6" fill="#c9a227"/><circle cx="270" cy="55" r="4.6" fill="#c9a227" style="opacity:0;animation:fadein 1s .4s forwards"/><circle cx="294" cy="55" r="4.6" fill="#c9a227" style="opacity:0;animation:fadein 1s .7s forwards"/>
+<text x="225" y="82" font-size="8.5" fill="#6f6a5c" text-anchor="middle">آلاف الذرات مترابطة</text>
+<rect x="40" y="104" width="110" height="34" rx="6" fill="#b9b3a6" stroke="#1c2340"/>
+<text x="95" y="119" font-size="9" fill="#1c2340" text-anchor="middle">natural طبيعي</text>
+<text x="95" y="132" font-size="8.5" fill="#6f6a5c" text-anchor="middle">مطاط من latex الشجر</text>
+<rect x="170" y="104" width="110" height="34" rx="6" fill="#c9a227" stroke="#1c2340" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="225" y="119" font-size="9" fill="#1c2340" text-anchor="middle">synthetic تركيبي</text>
+<text x="225" y="132" font-size="8.5" fill="#6f6a5c" text-anchor="middle">= plastic (manmade)</text>
+<text x="160" y="168" font-size="9.5" fill="#1c2340" text-anchor="middle">أغلب بوليمرات الصناعة تركيبية</text>
+<text x="160" y="186" font-size="9" fill="#6f6a5c" text-anchor="middle">في مطاط طبيعي ومطاط تركيبي</text>
+</svg>`;
+  },
+  thermosplit() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">thermoplastic</text>
+<path d="M55 44 a34 34 0 1 1 -8 22" stroke="#1e7a4f" stroke-width="2.4" fill="none" marker-end="url(#parr5)"/>
+<text x="80" y="50" font-size="8.5" fill="#1e7a4f" text-anchor="middle">melt</text>
+<text x="80" y="63" font-size="8.5" fill="#1e7a4f" text-anchor="middle">mould</text>
+<text x="80" y="76" font-size="8.5" fill="#1e7a4f" text-anchor="middle">set</text>
+<text x="80" y="100" font-size="8.5" fill="#6f6a5c" text-anchor="middle">دورة تتكرر (numerous)</text>
+<text x="80" y="122" font-size="8.5" fill="#1c2340" text-anchor="middle">ABS · polycarbonate · PVC</text>
+<text x="240" y="18" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">thermoset</text>
+<line x1="196" y1="44" x2="284" y2="44" stroke="#b3261e" stroke-width="2.4" marker-end="url(#parr6)"/>
+<text x="240" y="38" font-size="8.5" fill="#b3261e" text-anchor="middle">cure (تفاعل كيميائي)</text>
+<rect x="212" y="54" width="56" height="26" fill="#8a8f98" stroke="#1c2340"/>
+<text x="240" y="71" font-size="8.5" fill="#fffdf6" text-anchor="middle">صلب نهائي</text>
+<text x="240" y="100" font-size="8.5" fill="#6f6a5c" text-anchor="middle">لا إعادة تشكيل</text>
+<text x="240" y="122" font-size="8.5" fill="#b3261e" text-anchor="middle">تسخين بعدها = burn</text>
+<text x="160" y="152" font-size="9.5" fill="#1c2340" text-anchor="middle">epoxy = لاصق قوي · polyimides = عوازل كابلات مرنة</text>
+<text x="160" y="172" font-size="9" fill="#6f6a5c" text-anchor="middle">engineering plastics: أقوى الـ thermoplastics</text>
+<text x="160" y="190" font-size="9" fill="#6f6a5c" text-anchor="middle">elastomer: يتمدد لضعف طوله ويرجع</text>
+<defs><marker id="parr5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker><marker id="parr6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker></defs>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -1046,7 +1091,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'], natsynth: ['polychain'], thermo: ['thermosplit'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
