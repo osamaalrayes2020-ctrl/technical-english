@@ -421,9 +421,51 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <circle cx="252" cy="192" r="5" fill="#c9a227"/>
 <text x="228" y="204" font-size="9.5" fill="#6f6a5c" text-anchor="middle">مائل عن خيط الشاقول</text>
 </svg>`;
+  },
+  weldzone() {
+    return `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="190" fill="#fffdf6" rx="10"/>
+<rect x="20" y="60" width="130" height="50" fill="#8a8f98"/>
+<rect x="170" y="60" width="130" height="50" fill="#8a8f98"/>
+<path d="M150 60 L170 60 L185 110 L135 110 Z" fill="#c9a227" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<ellipse cx="160" cy="62" rx="26" ry="8" fill="#e8dcc0" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<rect x="120" y="60" width="16" height="50" fill="#b3261e" opacity=".35"/>
+<rect x="184" y="60" width="16" height="50" fill="#b3261e" opacity=".35"/>
+<text x="160" y="92" font-size="9.5" fill="#1c2340" text-anchor="middle">weld / fusion zone</text>
+<text x="160" y="136" font-size="10" fill="#b3261e" text-anchor="middle">الأحمر = HAZ (المنطقة المتأثرة بالحرارة)</text>
+<text x="160" y="156" font-size="10" fill="#6f6a5c" text-anchor="middle">الذهبي = weld pool اتصلّبت · الانكماش = residual stress</text>
+<text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
+</svg>`;
+  },
+  weldtypes() {
+    return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="240" fill="#fffdf6" rx="10"/>
+<text x="80" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">SMAW (stick)</text>
+<line x1="52" y1="30" x2="76" y2="56" stroke="#1c2340" stroke-width="4"/>
+<circle cx="76" cy="58" r="4" fill="#c9a227"/>
+<rect x="30" y="64" width="100" height="10" fill="#8a8f98"/>
+<text x="80" y="92" font-size="9" fill="#6f6a5c" text-anchor="middle">إلكترود مستهلَك + flux</text>
+<text x="240" y="18" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">Gas (oxyacetylene)</text>
+<line x1="212" y1="28" x2="236" y2="52" stroke="#1c2340" stroke-width="4"/>
+<path d="M236 52 L244 62 L232 60 Z" fill="#c9a227"/>
+<rect x="190" y="64" width="100" height="10" fill="#8a8f98"/>
+<text x="240" y="92" font-size="9" fill="#6f6a5c" text-anchor="middle">شعلة أوكسي-أسيتيلين · CO2 يحمي</text>
+<text x="80" y="128" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">MIG (GMAW)</text>
+<line x1="52" y1="140" x2="76" y2="166" stroke="#1c2340" stroke-width="4"/>
+<line x1="76" y1="166" x2="76" y2="172" stroke="#b3261e" stroke-width="2.4"/>
+<rect x="30" y="174" width="100" height="10" fill="#8a8f98"/>
+<text x="80" y="202" font-size="9" fill="#6f6a5c" text-anchor="middle">سلك مستمر مستهلَك + أرغون</text>
+<text x="240" y="128" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">TIG (GTAW)</text>
+<line x1="212" y1="138" x2="236" y2="162" stroke="#1c2340" stroke-width="4"/>
+<line x1="236" y1="162" x2="236" y2="168" stroke="#1e7a4f" stroke-width="2.4"/>
+<line x1="258" y1="150" x2="246" y2="166" stroke="#b8933d" stroke-width="2.4"/>
+<rect x="190" y="174" width="100" height="10" fill="#8a8f98"/>
+<text x="240" y="202" font-size="9" fill="#6f6a5c" text-anchor="middle">تنغستن غير مستهلَك + قضيب منفصل</text>
+<text x="160" y="228" font-size="10" fill="#6f6a5c" text-anchor="middle">كلها: غاز حماية يمنع الأكسجين يضعّف اللحام</text>
+</svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
