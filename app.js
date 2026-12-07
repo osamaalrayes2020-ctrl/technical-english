@@ -702,6 +702,48 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <defs><marker id="parr8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1c2340"/></marker><marker id="parr9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker></defs>
 </svg>`;
   },
+  tolerancebar() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">shaft 88 ± 0.05 مم</text>
+<line x1="30" y1="80" x2="290" y2="80" stroke="#1c2340" stroke-width="2"/>
+<rect x="70" y="72" width="180" height="16" fill="#c9a227" opacity=".55"/>
+<line x1="70" y1="64" x2="70" y2="96" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="250" y1="64" x2="250" y2="96" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="160" y1="68" x2="160" y2="92" stroke="#b3261e" stroke-width="2"/>
+<text x="160" y="60" font-size="9" fill="#b3261e" text-anchor="middle">88.00 (المحدد)</text>
+<text x="70" y="110" font-size="8.5" fill="#1c2340" text-anchor="middle">87.95</text>
+<text x="250" y="110" font-size="8.5" fill="#1c2340" text-anchor="middle">88.05</text>
+<text x="160" y="110" font-size="8.5" fill="#1e7a4f" text-anchor="middle">within tolerance (مسموح)</text>
+<circle cx="44" cy="140" r="4" fill="#b3261e" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="56" y="144" font-size="8.5" fill="#b3261e">87.94 خارج التسامح</text>
+<circle cx="196" cy="140" r="4" fill="#b3261e" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="208" y="144" font-size="8.5" fill="#b3261e">88.06 خارج التسامح</text>
+<text x="160" y="168" font-size="9.5" fill="#1c2340" text-anchor="middle">tight ضيق (±0.01 مخرطة) · loose واسع (±10 خرسانة)</text>
+<text x="160" y="188" font-size="9" fill="#6f6a5c" text-anchor="middle">التسامح = نطاق مقبول مش رقم واحد مقدس</text>
+</svg>`;
+  },
+  fittypes() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="80" y="16" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">clearance fit</text>
+<path d="M30 40 h100 v14 h-58 v60 h58 v14 h-100 Z" fill="#8a8f98"/>
+<rect x="52" y="54" width="16" height="60" fill="#c9a227" stroke="#1c2340"/>
+<line x1="68" y1="54" x2="72" y2="54" stroke="#1e7a4f" stroke-width="2"/>
+<text x="80" y="48" font-size="8.5" fill="#1e7a4f">gap (تخلوص)</text>
+<path d="M40 84 a30 30 0 1 1 8 18" stroke="#1e7a4f" stroke-width="1.8" fill="none" marker-end="url(#parr10)"/>
+<text x="80" y="140" font-size="8.5" fill="#6f6a5c" text-anchor="middle">ينزلق ويدور بحرية (play)</text>
+<text x="80" y="158" font-size="8.5" fill="#b3261e" text-anchor="middle">فجوة صغيرة كتير = bind</text>
+<text x="240" y="16" font-size="10" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">interference fit</text>
+<path d="M190 40 h100 v14 h-50 v60 h50 v14 h-100 Z" fill="#8a8f98"/>
+<rect x="208" y="54" width="32" height="60" fill="#b3261e" stroke="#1c2340" style="opacity:0;animation:fadein 1s .5s forwards"/>
+<text x="240" y="48" font-size="8.5" fill="#b3261e">محكم — صفر حركة</text>
+<text x="240" y="140" font-size="8.5" fill="#6f6a5c" text-anchor="middle">كبس بالقوة أو سخّن←برّد</text>
+<text x="240" y="158" font-size="8.5" fill="#6f6a5c" text-anchor="middle">عجلة قطار عالمحور</text>
+<text x="160" y="186" font-size="9.5" fill="#1c2340" text-anchor="middle">expand بالحرارة · contract بالتبريد</text>
+<defs><marker id="parr10" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker></defs>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -1144,7 +1186,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'], natsynth: ['polychain'], thermo: ['thermosplit'], initial: ['designflow'], collab: ['revcycle'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'], natsynth: ['polychain'], thermo: ['thermosplit'], initial: ['designflow'], collab: ['revcycle'], tolerance: ['tolerancebar'], fit: ['fittypes'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
