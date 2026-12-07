@@ -437,6 +437,52 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <text x="160" y="176" font-size="9.5" fill="#6f6a5c" text-anchor="middle">discontinuity = فجوات أو تشققات داخل الوصلة</text>
 </svg>`;
   },
+  nonferrous() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">معادن لاحديدية = بدون حديد</text>
+<rect x="20" y="28" width="130" height="70" rx="8" fill="#c9a227" opacity=".75"/>
+<text x="85" y="46" font-size="10.5" fill="#1c2340" text-anchor="middle" font-weight="bold">Aluminium (Al)</text>
+<text x="85" y="62" font-size="9" fill="#1c2340" text-anchor="middle">duralumin: طائرات</text>
+<text x="85" y="78" font-size="8.5" fill="#1c2340" text-anchor="middle">+4.4% Cu · +1.5% Mg</text>
+<rect x="170" y="28" width="130" height="70" rx="8" fill="#b87333" opacity=".8" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="235" y="46" font-size="10.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .3s forwards">Copper (Cu)</text>
+<text x="235" y="62" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">أسلاك · أنابيب (ductility)</text>
+<text x="235" y="78" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">brass=Cu+Zn · bronze=Cu+Sn</text>
+<rect x="20" y="112" width="130" height="60" rx="8" fill="#8a8f98" opacity=".6" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="85" y="130" font-size="10.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .6s forwards">Silver (Ag)</text>
+<text x="85" y="146" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">أفضل موصل بالعالم</text>
+<text x="85" y="162" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">وصلات إلكترونية</text>
+<rect x="170" y="112" width="130" height="60" rx="8" fill="#b8933d" opacity=".8" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="235" y="130" font-size="10.5" fill="#1c2340" text-anchor="middle" font-weight="bold" style="opacity:0;animation:fadein 1s .9s forwards">Gold (Au)</text>
+<text x="235" y="146" font-size="9" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">موصل ممتاز</text>
+<text x="235" y="162" font-size="8.5" fill="#1c2340" text-anchor="middle" style="opacity:0;animation:fadein 1s .9s forwards">corrosion-resistant</text>
+<text x="160" y="196" font-size="9.5" fill="#6f6a5c" text-anchor="middle">Al مع Ti = قوي وخفيف جدًا</text>
+</svg>`;
+  },
+  electroplate() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">electroplating (تطلية كهربائية)</text>
+<rect x="50" y="50" width="220" height="100" rx="8" fill="#cfe3f5" opacity=".55"/>
+<text x="60" y="64" font-size="9" fill="#1c2340">electrolyte (حامض)</text>
+<rect x="70" y="66" width="18" height="70" fill="#8a8f98"/>
+<text x="79" y="148" font-size="9" fill="#1c2340" text-anchor="middle">قطعة حديد</text>
+<rect x="230" y="66" width="18" height="70" fill="#c9a227"/>
+<text x="239" y="148" font-size="9" fill="#1c2340" text-anchor="middle">زنك</text>
+<line x1="79" y1="50" x2="79" y2="34" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="239" y1="50" x2="239" y2="34" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="79" y1="34" x2="150" y2="34" stroke="#1c2340" stroke-width="1.6"/>
+<line x1="239" y1="34" x2="170" y2="34" stroke="#1c2340" stroke-width="1.6"/>
+<rect x="150" y="26" width="20" height="16" rx="3" fill="#1c2340"/>
+<text x="146" y="22" font-size="10" fill="#b3261e">−</text>
+<text x="172" y="22" font-size="10" fill="#1e7a4f">+</text>
+<path d="M100 100 q60 30 118 0" stroke="#b3261e" stroke-width="1.8" fill="none" stroke-dasharray="4 4" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="160" y="98" font-size="9" fill="#b3261e" text-anchor="middle" style="opacity:0;animation:fadein 1s .6s forwards">current → زنك يترسّب على الكاثود</text>
+<text x="160" y="172" font-size="9.5" fill="#1c2340" text-anchor="middle">cathode (−) = القطعة · anode (+) = الزنك</text>
+<text x="160" y="192" font-size="9.5" fill="#6f6a5c" text-anchor="middle">anodizing للألمنيوم: القطعة أنود ← أكسيد أصلب يحميها</text>
+</svg>`;
+  },
   steelgrades() {
     return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="200" fill="#fffdf6" rx="10"/>
@@ -744,7 +790,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();
