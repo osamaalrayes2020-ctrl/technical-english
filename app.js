@@ -1211,7 +1211,8 @@ function header(sub) {
 
 function home() {
   const w = h('div', { class: 'wrap' });
-  const ids = Object.keys(root.CHAPTERS || {});
+  const num = id => { const m = (root.CHAPTERS[id].unit || '').match(/\d+/); return m ? +m[0] : 999; };
+  const ids = Object.keys(root.CHAPTERS || {}).sort((a, b) => num(a) - num(b));
   ids.forEach(id => {
     const c = root.CHAPTERS[id];
     const done = (store.get('q.' + id, {}) || {});

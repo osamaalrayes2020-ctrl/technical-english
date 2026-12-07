@@ -1,7 +1,7 @@
 /* Unit 5 (11 in book): Material types — Dr. Jawdat Abu Taha, Technical English, IUG */
 window.CHAPTERS = window.CHAPTERS || {};
 window.CHAPTERS.u5mat = {
-  id: 'u5mat', unit: 'Unit 5', title: 'Material Types', arTitle: 'أنواع المواد',
+  id: 'u5mat', unit: 'Unit 11', title: 'Material Types', arTitle: 'أنواع المواد',
   intro: {
     ar: 'المواد الهندسية بتنقسم لمعادن (metals) ولافلزات (non-metals)، والمعادن لحديدية (ferrous) ولاحديدية (non-ferrous). ومن ناحية التركيب الكيميائي: عناصر (elements)، مركّبات (compounds) ومخاليط (mixtures) زي السبائك (alloys). وأخيرًا المواد المركّبة (composites): قالب (matrix) مع تقوية (reinforcement) — من طوب الطين والقش للخرسانة المسلحة والفيبر غلاس.',
     audio: 'audio/u5mat_intro.mp3'
