@@ -649,6 +649,59 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 <defs><marker id="parr5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1e7a4f"/></marker><marker id="parr6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker></defs>
 </svg>`;
   },
+  designflow() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">مراحل التصميم الأولية</text>
+<rect x="20" y="34" width="62" height="30" rx="5" fill="#b9b3a6" stroke="#1c2340"/>
+<text x="51" y="47" font-size="8" fill="#1c2340" text-anchor="middle">design brief</text>
+<text x="51" y="58" font-size="7.5" fill="#6f6a5c" text-anchor="middle">المتطلبات</text>
+<line x1="82" y1="49" x2="94" y2="49" stroke="#1c2340" stroke-width="1.4" marker-end="url(#parr7)"/>
+<rect x="94" y="34" width="62" height="30" rx="5" fill="#c9a227" stroke="#1c2340" style="opacity:0;animation:fadein 1s .3s forwards"/>
+<text x="125" y="47" font-size="8" fill="#1c2340" text-anchor="middle">concept</text>
+<text x="125" y="58" font-size="7.5" fill="#6f6a5c" text-anchor="middle">الفكرة</text>
+<line x1="156" y1="49" x2="168" y2="49" stroke="#1c2340" stroke-width="1.4" marker-end="url(#parr7)"/>
+<rect x="168" y="34" width="62" height="30" rx="5" fill="#8a8f98" stroke="#1c2340" style="opacity:0;animation:fadein 1s .6s forwards"/>
+<text x="199" y="47" font-size="8" fill="#1c2340" text-anchor="middle">sketches</text>
+<text x="199" y="58" font-size="7.5" fill="#6f6a5c" text-anchor="middle">رسم إيد</text>
+<line x1="230" y1="49" x2="242" y2="49" stroke="#1c2340" stroke-width="1.4" marker-end="url(#parr7)"/>
+<rect x="242" y="34" width="62" height="30" rx="5" fill="#b9b3a6" stroke="#1c2340" style="opacity:0;animation:fadein 1s .9s forwards"/>
+<text x="273" y="44" font-size="7.4" fill="#1c2340" text-anchor="middle">preliminary</text>
+<text x="273" y="54" font-size="7.4" fill="#1c2340" text-anchor="middle">drawings</text>
+<text x="160" y="96" font-size="9" fill="#6f6a5c" text-anchor="middle">brief مفتوح ← concept جريء</text>
+<text x="160" y="116" font-size="9" fill="#6f6a5c" text-anchor="middle">sketches: تقريبية مش بمقياس ← ما بتكفي للتقييم</text>
+<text x="160" y="136" font-size="9" fill="#6f6a5c" text-anchor="middle">preliminary drawings: بمقياس بدها تطوير</text>
+<text x="160" y="164" font-size="9.5" fill="#1c2340" text-anchor="middle">بعد الاعتماد: sign off ← working drawing</text>
+<text x="160" y="184" font-size="9" fill="#6f6a5c" text-anchor="middle">الإنتاج بيشتغل على الـ working drawing</text>
+<defs><marker id="parr7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1c2340"/></marker></defs>
+</svg>`;
+  },
+  revcycle() {
+    return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="210" fill="#fffdf6" rx="10"/>
+<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">دورة المراجعة</text>
+<rect x="24" y="34" width="76" height="26" rx="5" fill="#b9b3a6" stroke="#1c2340"/>
+<text x="62" y="51" font-size="8.5" fill="#1c2340" text-anchor="middle">issue / circulate</text>
+<line x1="100" y1="47" x2="116" y2="47" stroke="#1c2340" stroke-width="1.4" marker-end="url(#parr8)"/>
+<rect x="118" y="34" width="70" height="26" rx="5" fill="#c9a227" stroke="#1c2340"/>
+<text x="153" y="51" font-size="8.5" fill="#1c2340" text-anchor="middle">comment</text>
+<line x1="188" y1="47" x2="204" y2="47" stroke="#1c2340" stroke-width="1.4" marker-end="url(#parr8)"/>
+<rect x="206" y="34" width="90" height="26" rx="5" fill="#8a8f98" stroke="#1c2340"/>
+<text x="251" y="51" font-size="8.5" fill="#1c2340" text-anchor="middle">revise / amend</text>
+<rect x="60" y="84" width="84" height="30" rx="5" fill="#b9b3a6" stroke="#1c2340"/>
+<text x="102" y="97" font-size="9" fill="#1c2340" text-anchor="middle">11 OA</text>
+<text x="102" y="109" font-size="7.5" fill="#6f6a5c" text-anchor="middle">الأولى</text>
+<line x1="144" y1="99" x2="162" y2="99" stroke="#b3261e" stroke-width="1.6" marker-end="url(#parr9)"/>
+<rect x="164" y="84" width="84" height="30" rx="5" fill="#1e7a4f" stroke="#1c2340" style="opacity:0;animation:fadein 1s .4s forwards"/>
+<text x="206" y="97" font-size="9" fill="#fffdf6" text-anchor="middle">11 OB = current</text>
+<text x="206" y="109" font-size="7.5" fill="#fffdf6" text-anchor="middle">+ notes عالرسمة</text>
+<text x="160" y="136" font-size="8.5" fill="#b3261e" text-anchor="middle">A صارت superseded (ملغاة)</text>
+<text x="160" y="158" font-size="9" fill="#1c2340" text-anchor="middle">approve ← sign off ← working drawing</text>
+<text x="160" y="176" font-size="8.5" fill="#6f6a5c" text-anchor="middle">مشكلة بالفكرة؟ go back to the drawing board (redesign)</text>
+<text x="160" y="194" font-size="8.5" fill="#6f6a5c" text-anchor="middle">تعديل متأخر؟ refine بس</text>
+<defs><marker id="parr8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1c2340"/></marker><marker id="parr9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b3261e"/></marker></defs>
+</svg>`;
+  },
   matclass() {
     return `<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
 <rect width="320" height="230" fill="#fffdf6" rx="10"/>
@@ -1091,7 +1144,7 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   }
 };
-const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'], natsynth: ['polychain'], thermo: ['thermosplit'] };
+const SECTION_DIAGRAM = { load: ['vector'], stress: ['cables', 'curve'], types: ['loadtypes'], forces: ['forces5', 'beam'], failure: ['failures'], equilibrium: ['equilibrium'], resultant: ['cog'], truss: ['truss'], mix: ['mixdesign'], rc: ['prestress'], minerals: ['minerals'], glass: ['glasstypes'], dims: ['dims'], levelplumb: ['levelplumb'], welding: ['weldzone'], techniques: ['weldtypes'], categories: ['woodcats'], solid: ['woodmill'], engineered: ['plywood'], screws: ['screwtypes'], anchors: ['wallplug'], rivets: ['rivet'], dimensions: ['chainrun'], grids: ['gridplan'], supply: ['demandcurve'], efficiency: ['effloss'], carbons: ['steelgrades'], alloys: ['alloyfamily'], corrosion: ['rustlayers'], nonferrous: ['nonferrous'], plating: ['electroplate'], brief: ['briefcards'], calculations: ['safetyfactor'], metalsnon: ['matclass'], ecm: ['matclass'], composites: ['composite'], bolts: ['boltparts'], preload: ['preload'], washers: ['washers'], circdim: ['circleparts', 'tyrearc'], pipe: ['pipedim'], scales: ['drawscale'], views: ['viewtypes', 'proj3d'], natsynth: ['polychain'], thermo: ['thermosplit'], initial: ['designflow'], collab: ['revcycle'] };
 function diagramBox(key, cap) {
   const d = h('div', { class: 'diagram' });
   d.innerHTML = DIAGRAMS[key]();

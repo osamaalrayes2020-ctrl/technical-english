@@ -1,5 +1,5 @@
 /* Technical English — service worker. Cache prefix te- (scoped; never touch other apps' caches). */
-const CACHE = 'te-v20';
+const CACHE = 'te-v21';
 const AC = 'te-audio';
 const ASSETS = [
   './',
@@ -25,6 +25,7 @@ const ASSETS = [
   './content/u6circ.js',
   './content/u1draw.js',
   './content/u14poly.js',
+  './content/u2design.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
