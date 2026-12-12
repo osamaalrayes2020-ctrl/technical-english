@@ -102,7 +102,7 @@ window.CHAPTERS.u15 = {
     { q: 'Annealed glass breaks into ______ pieces.', opts: ['tiny safe', 'dangerous sharp', 'no', 'powder'], a: 1, why: 'شظايا حادة خطيرة.' },
     { q: 'Tempered glass is another name for ______ glass.', opts: ['float', 'annealed', 'toughened', 'laminated'], a: 2, why: 'toughened = tempered.' },
     { q: 'When toughened glass breaks, it ______ into tiny pieces.', opts: ['melts', 'shatters', 'bends', 'floats'], a: 1, why: 'shatters = يتهشّم.' },
-    { q: 'Toughened glass is unsuitable for windscreens because it cannot withstand impacts from ______.', opts: ['large objects', 'small objects', 'water', 'sunlight'], a: 1, why: 'حجارة صغيرة متطايرة بتكسّره.' },
+    { q: 'A windscreen needs to hold its fragments together after impacts from ______ such as airborne stones.', opts: ['large objects', 'small objects', 'water', 'sunlight'], a: 1, why: 'حجارة صغيرة متطايرة بتكسّره.' },
     { q: 'Laminated glass is a “sandwich” of glass and ______.', opts: ['tin', 'polymer', 'sand', 'clay'], a: 1, why: 'بوليمر بالنص.' },
     { q: 'In laminated glass, broken pieces are ______.', opts: ['flying', 'held together', 'melted', 'sharp'], a: 1, why: 'ملتصقة بالبوليمر.' }
   ],
@@ -117,8 +117,8 @@ window.CHAPTERS.u15 = {
     { q: 'Vitrified means heated until ______.', opts: ['melted fully', 'glasslike', 'soft', 'wet'], a: 1 },
     { q: 'Bricks are fired in a(n) ______.', opts: ['industrial oven (kiln)', 'open fire', 'fridge', 'mould only'], a: 0 },
     { q: 'Float glass is made by floating molten glass on molten ______.', opts: ['lead', 'tin', 'copper', 'water'], a: 1 },
-    { q: 'Annealed glass is ______ for most engineering uses.', opts: ['perfect', 'unsuitable', 'mandatory', 'cheap only'], a: 1 },
-    { q: 'Tempered glass is heated and kept hot to change its ______.', opts: ['color', 'structure', 'weight', 'size'], a: 1 },
+    { q: 'Unprotected annealed glass is ______ where sharp breakage fragments would be a safety hazard.', opts: ['perfect', 'unsuitable', 'mandatory', 'cheap only'], a: 1 },
+    { q: 'Heating followed by rapid cooling changes the internal stress ______ of thermally tempered glass.', opts: ['color', 'structure', 'weight', 'size'], a: 1 },
     { q: 'Windscreens are made of ______ glass.', opts: ['annealed', 'toughened', 'laminated', 'float only'], a: 2 },
     { q: 'The middle layer of laminated glass is ______.', opts: ['glass', 'polymer', 'tin', 'air'], a: 1 }
   ]

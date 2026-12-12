@@ -1320,7 +1320,7 @@ function home() {
   const hero = h('div', { class: 'home-intro' },
     h('div', { class: 'eyebrow' }, courses.length + ' وحدة للدراسة'),
     h('h2', null, 'افهمها صفحة صفحة'),
-    h('p', null, 'ابدأ بالفكرة بالعربي، اقرأ النص الإنجليزي، واسمع الشرح على سرعتك. بعدين جرّب التدريب أو الامتحان.'));
+    h('p', null, 'ابدأ بالفكرة بالعربي، اقرأ النص الإنجليزي، واسمع الشرح على سرعتك. بعدها تدرّب وافهم سبب كل إجابة.'));
   if (ch) hero.append(h('button', { class: 'btn primary resume', onclick: () => openStep(ch) }, 'كمّل من مكانك: ' + ch.arTitle));
   w.append(hero, h('p', { class: 'sequence-note' }, 'ترقيم الوحدات مش متسلسل؛ استخدم رقم الوحدة اللي بتدور عليها.'));
   groups.forEach(([title, range, filter]) => {
@@ -1345,6 +1345,11 @@ function chapterActions(ch) {
   const download = h('button', { class: 'btn ghost offline-btn', onclick: ev => downloadChapter(ev.target, ch) }, 'تنزيل صوت الوحدة بدون إنترنت');
   return h('details', { class: 'toolbox' }, h('summary', null, 'التدريب والامتحان وأدوات الوحدة'), controls, download);
 }
+const courseClarifications = {
+  'u10:0': 'تصحيح مصطلحات: قدرة الشبكة القصوى تُقاس مثلًا بالكيلوواط. الطاقة خلال فترة تُقاس مثلًا بالكيلوواط ساعة. مجموع الطاقة ÷ الوقت بيعطي متوسط القدرة، لكنه ما بكفي لمعرفة قدرة الذروة المطلوبة.',
+  'u27:0': 'تصحيح مصطلح: البرغي ذاتي التسنين بيكوّن السِنّ في المادة، لكنه قد يحتاج ثقبًا أوليًا. ذاتي الحفر هو اللي بيحفر الفتحة بنفسه كمان.',
+  'u32:1': 'تصحيح علمي: الاتزان يعني محصلة القوى ومجموع العزوم صفر. التعيين الاستاتيكي يعني إن معادلات الاتزان وحدها تكفي لحساب ردود الأفعال المجهولة. مش كل منشأ متزن معيّن استاتيكيًا.'
+};
 function chapterView(ch) {
   const steps = stepsFor(ch), ix = currentStep(ch, view.step), row = steps[ix], last = ix === steps.length - 1;
   const w = h('main', { class: 'wrap lesson-wrap' });
@@ -1369,7 +1374,10 @@ function chapterView(ch) {
     card.append(h('p', { class: 'quick-idea' }, takeaway[ch.id]), player(ch.intro.audio), overview);
   } else if (row.kind === 'para') {
     const p = row.p, { frag, spans } = wordSpans(p.en, p.keys || [], dictFor(ch));
-    card.append(h('p', { class: 'quick-idea' }, p.simple), player(p.audio, spans),
+    card.append(h('p', { class: 'quick-idea' }, p.simple));
+    const correction = row.sec === ch.sections[0] && courseClarifications[ch.id + ':' + row.pi];
+    if (correction) card.append(h('aside', { class: 'course-clarification' }, correction, h('small', null, 'النص والتسجيل تحته من الشرح الأصلي. اعتمد التصحيح أعلاه.')));
+    card.append(player(p.audio, spans),
       h('div', { class: 'bilingual' }, h('h3', null, 'النص الإنجليزي'), h('p', { class: 'enp en', lang: 'en' }, frag),
         h('h3', null, 'الترجمة بالعربي'), h('p', { class: 'arp' }, p.ar)));
     row.diagrams.forEach(key => card.append(diagramBox(key, '')));
@@ -1417,80 +1425,116 @@ async function downloadChapter(btn, ch) {
 }
 
 /* ---------- practice / exam / weak ---------- */
-function qCard(ch, q, idx, opts) {
-  opts = opts || {};
-  const card = h('div', { class: 'q' });
-  card.append(h('div', { class: 'qt en' }, (idx + 1) + '. ' + q.q));
-  let answered = false;
-  q.opts.forEach((o, i) => {
-    const b = h('button', { class: 'opt', onclick: () => {
-      if (answered) return; answered = true;
-      const good = i === q.a;
-      b.classList.add(good ? 'ok' : 'bad');
-      if (!good) $$('.opt', card)[q.a].classList.add('ok');
-      const key = 'q.' + ch.id, st = store.get(key, {});
-      if (!opts.test) { st[idx] = good ? 1 : 0; store.set(key, st); }
-      const wk = store.get('weak.' + ch.id, {});
-      if (good) { if (wk['p' + idx]) { wk['p' + idx]--; if (wk['p' + idx] <= 0) delete wk['p' + idx]; } }
-      else wk['p' + idx] = 2;
-      store.set('weak.' + ch.id, wk);
-      if (q.why) card.append(h('div', { class: 'why' }, (good ? 'صح ✓ ' : 'غلط ✗ ') + q.why));
-      if (opts.onResult) opts.onResult(good);
-    } }, o);
-    card.append(b);
-  });
+function answerGuide(ch, bank, idx, q, selected) {
+  const reason = root.QUESTION_GUIDE?.[ch.id]?.[bank]?.[idx] || q.why;
+  const right = selected === q.a;
+  const out = h('div', { class: 'why', role: 'status' },
+    h('strong', null, 'الإجابة الصحيحة: '), h('bdi', { lang: 'en' }, q.opts[q.a]),
+    h('div', { class: 'result-label' }, selected === undefined ? 'بدون إجابة' : right ? 'إجابتك صحيحة' : 'اختيارك: ',
+      selected !== undefined && !right ? h('bdi', { lang: 'en' }, q.opts[selected]) : ''),
+    h('p', null, h('strong', null, 'كيف نعرف؟ '), inlineEnglish(reason || '')));
+  return out;
+}
+function inlineEnglish(text) {
+  return text.split(/\{([^{}]+)\}/).map((v, i) => i % 2 ? h('bdi', { dir: 'ltr', lang: 'en' }, v) : v);
+}
+function questionShell(q, idx, click, shuffle = false) {
+  const order = q.opts.map((_, i) => i);
+  if (shuffle) for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  const card = h('section', { class: 'q', id: 'question-' + (idx + 1), tabindex: '-1' },
+    h('div', { class: 'qt en', lang: 'en' }, h('span', { class: 'qno' }, (idx + 1) + '.'), q.q));
+  order.forEach((i, pos) => card.append(h('button', { class: 'opt en', type: 'button', lang: 'en',
+    'data-option': i, 'aria-pressed': 'false', onclick: e => click(i, e.currentTarget, card) },
+    h('span', { class: 'letter', 'aria-hidden': 'true' }, 'ABCD'[pos] || String(pos + 1)), h('span', { class: 'option-text' }, q.opts[i]))));
   return card;
 }
-
-function practiceView(ch) {
-  const w = h('div', { class: 'wrap' });
-  w.append(h('button', { class: 'back', onclick: () => go({ name: 'ch', id: ch.id }) }, '→ رجوع للفصل'));
-  w.append(h('h2', { class: 'sec' }, '📝 تدريب — ' + ch.title));
-  const score = h('div', { class: 'scorebar' }, 'نتيجتك: ', h('b', null, '0'), ' / ' + ch.questions.length);
-  let n = 0;
-  ch.questions.forEach((q, i) => w.append(qCard(ch, q, i, {
-    onResult: g => { if (g) { n++; $('b', score).textContent = n; } }
-  })));
-  w.prepend(score);
+function reveal(card, q, selected) {
+  const os = $$('.opt', card);
+  os.forEach(o => {
+    const i = +o.dataset.option;
+    o.disabled = true; o.classList.remove('sel'); o.setAttribute('aria-pressed', String(selected === i));
+    o.classList.toggle('ok', i === q.a);
+    o.classList.toggle('bad', i === selected && selected !== q.a);
+  });
+}
+function qCard(ch, q, idx, onResult) {
+  return questionShell(q, idx, (i, b, card) => {
+    const good = i === q.a;
+    reveal(card, q, i);
+    const key = 'q.' + ch.id, st = store.get(key, {});
+    st[idx] = good ? 1 : 0;
+    store.set(key, st);
+    const wk = store.get('weak.' + ch.id, {});
+    if (good) { if (wk['p' + idx]) { wk['p' + idx]--; if (wk['p' + idx] <= 0) delete wk['p' + idx]; } }
+    else wk['p' + idx] = 2;
+    store.set('weak.' + ch.id, wk);
+    card.append(answerGuide(ch, 'practice', idx, q, i));
+    if (onResult) onResult(good);
+  });
+}
+function questionIndex(cards, caption = 'انتقل إلى سؤال') {
+  return h('details', { class: 'q-index' }, h('summary', null, caption),
+    h('nav', { 'aria-label': caption }, cards.map((card, i) => h('button', { type: 'button',
+      'aria-label': 'السؤال ' + (i + 1), onclick: () => { card.scrollIntoView({block:'start'}); card.focus({preventScroll:true}); } }, i + 1))));
+}
+function questionPage(ch, title, note) {
+  const w = h('main', { class: 'wrap q-wrap' },
+    h('button', { class: 'back', onclick: () => go({ name: 'ch', id: ch.id }) }, '‹ رجوع للوحدة'),
+    h('h1', { class: 'q-page-title' }, title + ': ' + ch.arTitle), h('p', { class: 'q-headnote' }, note));
   return w;
 }
-
+function appliedPractice(ch) {
+  const rows = root.QUESTION_GUIDE?.[ch.id]?.apply || [];
+  if (!rows.length) return null;
+  return h('section', { class: 'q-extra' }, h('h3', null, 'تطبيق بدون اختيارات'),
+    h('p', { class: 'q-headnote' }, 'جاوب بكلمتين أو بجملة، أو احسب على ورقة. بعدها افتح الحل وقارن طريقتك.'),
+    rows.map(([topic, en, ar, solution]) => h('article', { class: 'q' },
+      h('p', { class: 'q-transfer-title' }, topic), h('p', { class: 'q-transfer-en en', lang: 'en' }, en), h('p', { class: 'q-headnote' }, ar),
+      h('details', { class: 'transfer' }, h('summary', null, 'اعرض الحل وطريقته'),
+        h('div', { class: 'transfer-answer' }, inlineEnglish(solution))))));
+}
+function practiceView(ch) {
+  const w = questionPage(ch, 'تدريب', 'جرّب أولًا. بعد كل إجابة بتشوف ليش هي الصح. وفي آخر الصفحة تطبيق من دون خيارات.');
+  const score = h('div', { class: 'scorebar', role: 'status' }, 'الصحيح بهالمحاولة: ', h('bdi', { dir: 'ltr' }, h('b', null, '0'), ' / ' + ch.questions.length));
+  let n = 0;
+  const cards = ch.questions.map((q, i) => qCard(ch, q, i, good => { if (good) $('b', score).textContent = ++n; }));
+  w.append(score, questionIndex(cards), ...cards);
+  const apply = appliedPractice(ch);
+  if (apply) w.append(apply);
+  return w;
+}
 function examView(ch) {
-  const w = h('div', { class: 'wrap' });
-  w.append(h('button', { class: 'back', onclick: () => go({ name: 'ch', id: ch.id }) }, '→ رجوع للفصل'));
-  w.append(h('h2', { class: 'sec' }, '⏱ امتحان الفصل — ' + ch.title));
-  const answers = {}; const cards = [];
-  ch.exam.forEach((q, i) => {
-    const card = h('div', { class: 'q' });
-    card.append(h('div', { class: 'qt en' }, (i + 1) + '. ' + q.q));
-    q.opts.forEach((o, j) => card.append(h('button', { class: 'opt', onclick: ev => {
-      answers[i] = j;
-      $$('.opt', card).forEach(x => x.classList.remove('sel'));
-      ev.target.classList.add('sel');
-    } }, o)));
-    cards.push(card); w.append(card);
-  });
-  const res = h('div', null);
-  w.append(h('button', {
-    class: 'btn gold wide', onclick: () => {
-      if (Object.keys(answers).length < ch.exam.length && !confirm('لسا في أسئلة بدون جواب. تسليم؟')) return;
-      let ok = 0;
-      cards.forEach((c, i) => {
-        const os = $$('.opt', c);
-        os.forEach(o => o.disabled = true);
-        os[ch.exam[i].a].classList.add('ok');
-        if (answers[i] === ch.exam[i].a) ok++;
-        else if (answers[i] !== undefined) os[answers[i]].classList.add('bad');
-      });
-      const pct = Math.round(100 * ok / ch.exam.length);
-      const best = Math.max(pct, store.get('exam.' + ch.id, 0)); store.set('exam.' + ch.id, best);
-      res.innerHTML = '';
-      res.append(h('div', { class: 'scorebar' }, 'نتيجتك: ', h('b', null, ok + ' / ' + ch.exam.length + ' (' + pct + '%)'), pct >= 70 ? ' — ناجح 🎓' : ' — أعد الفصل وحاول مرة ثانية'));
-      root.scrollTo(0, document.body.scrollHeight);
-    }
-  }, 'سلّم الامتحان'));
-  w.append(res);
-  if (store.get('exam.' + ch.id, 0)) w.append(h('p', { class: 'hint' }, 'أفضل نتيجة سابقة: ' + store.get('exam.' + ch.id, 0) + '%'));
+  const w = questionPage(ch, 'اختبار تجريبي', 'اختَر وعدّل إجاباتك براحتك. الحلول وشرحها بتظهر بعد التسليم. ترتيب الخيارات بيتغيّر مع كل محاولة.');
+  const answers = {};
+  const cards = ch.exam.map((q, i) => questionShell(q, i, (j, b, card) => {
+    answers[i] = j;
+    $$('.opt', card).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  }, true));
+  const res = h('div', { class: 'q-summary', tabindex: '-1', role: 'status' });
+  const prior = store.get('exam.' + ch.id, 0);
+  if (prior) w.append(h('p', { class: 'hint' }, 'أفضل نتيجة سابقة بهالاختبار: ', h('bdi', { dir: 'ltr' }, prior + '%')));
+  const submit = h('button', { class: 'btn primary wide test-submit', type: 'button', onclick: () => {
+    const blank = ch.exam.length - Object.keys(answers).length;
+    if (blank && !confirm('في ' + blank + ' سؤال بدون جواب. بدك تسلّم؟')) return;
+    submit.disabled = true;
+    let ok = 0;
+    cards.forEach((card, i) => {
+      const q = ch.exam[i];
+      reveal(card, q, answers[i]);
+      card.append(answerGuide(ch, 'exam', i, q, answers[i]));
+      if (answers[i] === q.a) ok++;
+    });
+    const pct = Math.round(100 * ok / ch.exam.length);
+    store.set('exam.' + ch.id, Math.max(pct, prior));
+    res.append(h('div', { class: 'scorebar' }, 'نتيجة الاختبار التجريبي: ', h('b', { dir: 'ltr', class: 'en' }, ok + ' / ' + ch.exam.length + ' (' + pct + '%)')),
+      h('p', { class: 'q-headnote' }, 'راجع شرح كل سؤال، حتى لو جاوبت صح.'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => go({name:'exam', id:ch.id}) }, 'ابدأ محاولة جديدة'));
+    res.scrollIntoView({block:'start'}); res.focus({preventScroll:true});
+  } }, 'سلّم وشوف الشرح');
+  w.append(res, questionIndex(cards), ...cards, h('div', { class: 'exam-actions' }, submit));
   return w;
 }
 
@@ -1502,7 +1546,7 @@ function weakView(ch) {
   const idxs = Object.keys(wk).map(k => +k.slice(1)).filter(i => ch.questions[i]);
   if (!idxs.length) { w.append(h('p', { class: 'hint' }, 'ما في نقاط ضعف مسجّلة. أي سؤال تغلط فيه بالتدريب بيرجع يظهر هون — وبختفي لما تجاوبه صح مرتين.')); return w; }
   w.append(h('p', { class: 'hint' }, 'جاوب صح مرتين عشان يختفي السؤال من هون.'));
-  idxs.forEach(i => w.append(qCard(ch, ch.questions[i], i, {})));
+  idxs.forEach(i => w.append(qCard(ch, ch.questions[i], i)));
   return w;
 }
 

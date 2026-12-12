@@ -92,7 +92,7 @@ window.CHAPTERS.u5mat = {
   ],
   questions: [
     { q: 'Iron and copper are examples of ______ materials.', opts: ['non-metallic', 'metallic', 'plastic', 'wooden'], a: 1, why: 'معادن.' },
-    { q: 'Carbon and silicon are ______.', opts: ['metals', 'non-metals', 'alloys', 'composites'], a: 1, why: 'لافلزات.' },
+    { q: 'Carbon is classified as ______.', opts: ['a metal', 'a non-metal', 'an alloy', 'a composite'], a: 1, why: 'لافلزات.' },
     { q: 'Ferrous metals contain ______.', opts: ['carbon', 'iron', 'copper', 'silicon'], a: 1, why: 'حديد.' },
     { q: 'Copper is a ______ metal.', opts: ['ferrous', 'non-ferrous', 'precious only', 'heavy'], a: 1, why: 'ما فيه حديد.' },
     { q: 'Elements cannot be broken down into different ______.', opts: ['colors', 'constituents', 'prices', 'shapes'], a: 1, why: 'مكوّنات.' },
@@ -106,12 +106,12 @@ window.CHAPTERS.u5mat = {
     { q: 'In a composite, the reinforcement is the ______ network inside.', opts: ['outer', 'structural', 'painted', 'soft'], a: 1, why: 'شبكة إنشائية داخلية.' },
     { q: 'The matrix is the material ______ the reinforcement.', opts: ['inside', 'surrounding', 'below only', 'replacing'], a: 1, why: 'محيطة بالتقوية.' },
     { q: 'GRP = glass-reinforced ______.', opts: ['plastic', 'plaster', 'paper', 'plywood'], a: 0, why: 'فيبر غلاس.' },
-    { q: 'Concrete and steel have the same coefficient of thermal ______.', opts: ['conductivity', 'expansion', 'resistance', 'mass'], a: 1, why: 'تمدد حراري.' },
+    { q: 'Concrete and steel have similar coefficients of thermal ______.', opts: ['conductivity', 'expansion', 'resistance', 'mass'], a: 1, why: 'تمدد حراري.' },
     { q: 'Aluminum-reinforced concrete would quickly ______.', opts: ['harden', 'disintegrate', 'float', 'shine'], a: 1, why: 'تمدد مختلف.' },
     { q: 'Steel used in reinforced concrete is a ______.', opts: ['element', 'compound', 'alloy', 'composite'], a: 2, why: 'سبيكة حديد-كربون.' }
   ],
   exam: [
-    { q: 'Non-ferrous metals contain no ______.', opts: ['iron', 'carbon', 'copper', 'zinc'], a: 0 },
+    { q: 'A non-ferrous metal is not based on ______.', opts: ['iron', 'carbon', 'copper', 'zinc'], a: 0 },
     { q: 'Carbon in steel is still a ______ material.', opts: ['metallic', 'non-metallic', 'ferrous', 'liquid'], a: 1 },
     { q: 'An element is a ______ material in its most basic form.', opts: ['mixed', 'pure', 'cheap', 'soft'], a: 1 },
     { q: 'H and O are chemically bound in ______.', opts: ['air', 'water', 'oil', 'steel'], a: 1 },
@@ -122,7 +122,7 @@ window.CHAPTERS.u5mat = {
     { q: 'Straw in old bricks is the ______.', opts: ['matrix', 'reinforcement', 'binder', 'paint'], a: 1 },
     { q: 'Mud in old bricks is the ______.', opts: ['matrix', 'reinforcement', 'fiber', 'core'], a: 0 },
     { q: 'GRP has a ______ matrix reinforced with glass fibers.', opts: ['plastic', 'metal', 'wood', 'concrete'], a: 0 },
-    { q: 'Steel and concrete expand and contract at the same ______.', opts: ['rate', 'time', 'place', 'cost'], a: 0 },
+    { q: 'Steel and concrete expand and contract at approximately the same ______.', opts: ['rate', 'time', 'place', 'cost'], a: 0 },
     { q: 'A composite = matrix + ______.', opts: ['element', 'reinforcement', 'oxide', 'gas'], a: 1 }
   ]
 };

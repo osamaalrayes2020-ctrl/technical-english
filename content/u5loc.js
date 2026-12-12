@@ -102,7 +102,7 @@ window.CHAPTERS.u5loc = {
     { q: 'Gridlines ______ at the centres of columns.', opts: ['end', 'intersect', 'fade', 'bend'], a: 1 },
     { q: 'To set out = to ______ the position of something on site.', opts: ['mark', 'remove', 'weigh', 'paint'], a: 0 },
     { q: 'A theodolite measures ______.', opts: ['angles', 'weight', 'pressure', 'sound'], a: 0 },
-    { q: 'Equal diagonals confirm corners are ______.', opts: ['right-angles', 'acute', 'round', 'wide'], a: 0 },
+    { q: 'If a parallelogram has equal diagonals, its corners are ______.', opts: ['right angles', 'all acute', 'rounded', 'all obtuse'], a: 0 },
     { q: 'Adding chain dimensions gives ______ dimensions.', opts: ['running', 'diagonal', 'zero', 'negative'], a: 0 }
   ]
 };

@@ -3,7 +3,7 @@ window.CHAPTERS = window.CHAPTERS || {};
 window.CHAPTERS.u27 = {
   id: 'u27', unit: 'Unit 27', title: 'Mechanical Fasteners 2', arTitle: 'الوصلات الميكانيكية 2: براغي، وتد، وبرشام',
   intro: {
-    ar: 'هالوحدة بتكمّل الوصلات الميكانيكية: البراغي (screws) وأنواع رؤوسها، البراغي الذاتية التثقيب (self-tapping)، براغي التثبيت بالضغط (set screws)، ثم وتد الحيط (screw anchors): البلاستيكي (wall plug) والتمددي (expansion anchor) والكيميائي (chemical anchor)، وأخيرًا البرشام (rivets): الصلب (solid) والأعمى (blind/pop rivet).',
+    ar: 'هالوحدة بتكمّل الوصلات الميكانيكية: البراغي (screws) وأنواع رؤوسها، البراغي الذاتية التسنين (self-tapping)، براغي التثبيت بالضغط (set screws)، ثم وتد الحيط (screw anchors): البلاستيكي (wall plug) والتمددي (expansion anchor) والكيميائي (chemical anchor)، وأخيرًا البرشام (rivets): الصلب (solid) والأعمى (blind/pop rivet).',
     audio: 'audio/u27_intro.mp3'
   },
   sections: [
@@ -13,7 +13,7 @@ window.CHAPTERS.u27 = {
         {
           en: 'Screws have threaded shafts with heads. They may be screwed into a predrilled hole — drilled for the screw to enter. Self-tapping screws do not require predrilled holes: they cut their own hole as they are screwed in. Unlike bolts, screws are not used with nuts and, generally, are not screwed into threaded holes. Most screw heads are designed to be screwed in using a screwdriver. The most common types are slot head screws and crosshead screws.',
           ar: 'البراغي (screws) إلها سيقان ملولبة (threaded shafts) مع رؤوس (heads). ممكن تتربّص بثقب مسبق الحفر (predrilled hole) — محفور مسبقًا عشان يدخل فيه البرغي. البراغي الذاتية التثقيب (self-tapping screws) ما بتحتاج ثقوب مسبقة: بتقص ثقبها بنفسها وهي عم بتتربّص. بعكس البراغي الكبيرة (bolts)، البراغي (screws) ما بتُستخدم مع صواميل (nuts) وعمومًا ما بتتربّص بثقوب ملولبة (threaded holes). أغلب رؤوس البراغي مصممة تتربّص بمفك (screwdriver)، وأشهر أنواعها براغي الرأس المشقوق (slot head) وبراغي الرأس الصليبي (crosshead).',
-          simple: 'screw = بيتربّص بمفك مباشرة بالمادة. self-tapping = بيحفر حاله. bolt = بيحتاج صامولة — هاد الفرق الأساسي.',
+          simple: 'البرغي ذاتي التسنين بيكوّن سِنّ التثبيت بالمادة. بعض أنواعه تحتاج ثقبًا أوليًا. ذاتي الحفر هو اللي بيحفر الفتحة كمان.',
           audio: 'audio/u27_s01.mp3',
           keys: ['threaded shafts', 'heads', 'predrilled hole', 'self-tapping screws', 'nuts', 'threaded holes', 'screwdriver', 'slot head screws', 'crosshead screws']
         },
@@ -73,7 +73,7 @@ window.CHAPTERS.u27 = {
   ],
   terms: [
     ['screw', 'برغي', 'ساق ملولبة مع رأس — بمفك'], ['threaded shaft', 'ساق ملولبة', 'جسم البرغي بالقلاووظ'],
-    ['predrilled hole', 'ثقب مسبق الحفر', 'محفور قبل البرغي'], ['self-tapping screw', 'برغي ذاتي التثقيب', 'يقص ثقبه بنفسه'],
+    ['predrilled hole', 'ثقب مسبق الحفر', 'محفور قبل البرغي'], ['self-tapping screw', 'برغي ذاتي التسنين', 'يكوّن السِنّ الداخلي وقد يحتاج ثقبًا أوليًا'],
     ['nut', 'صامولة', 'تتربّص على bolt مش screw'], ['threaded hole', 'ثقب ملولب', 'قلاووظ داخلية'],
     ['screwdriver', 'مفك', 'أداة تربيص البراغي'], ['slot head screw', 'برغي رأس مشقوق', 'شق مستقيم'],
     ['crosshead screw', 'برغي رأس صليبي', 'شق على شكل X'], ['machine screw', 'برغي ميكانيكي', 'بولت صغير القطر'],
@@ -93,7 +93,7 @@ window.CHAPTERS.u27 = {
   ],
   questions: [
     { q: 'Screws may be screwed into a ______ hole.', opts: ['painted', 'predrilled', 'square', 'oiled'], a: 1, why: 'محفور مسبقًا.' },
-    { q: 'Self-tapping screws ______ their own hole.', opts: ['drill', 'cut', 'melt', 'glue'], a: 1, why: 'بتقص ثقبها وهي داخلة.' },
+    { q: 'Self-tapping screws ______ their own mating thread.', opts: ['drill', 'cut', 'melt', 'glue'], a: 1, why: 'بتكوّن السنّ الداخلي وهي داخلة.' },
     { q: 'Unlike bolts, screws are not used with ______.', opts: ['washers', 'nuts', 'drills', 'walls'], a: 1, why: 'ما بتحتاج صواميل.' },
     { q: 'The two most common screw heads are slot head and ______.', opts: ['crosshead', 'roundhead', 'flathead only', 'hexhead'], a: 0, why: 'مشقوق وصليبي.' },
     { q: 'A machine screw is a ______ bolt.', opts: ['large', 'thin', 'rusted', 'plastic'], a: 1, why: 'بولت صغير القطر.' },
@@ -112,7 +112,7 @@ window.CHAPTERS.u27 = {
     { q: 'Blind rivets are NOT suitable for ______ joints.', opts: ['thin-sheet', 'high-strength', 'temporary', 'painted'], a: 1, why: 'واطية القوة نسبيًا.' }
   ],
   exam: [
-    { q: 'Self-tapping screws do NOT require ______ holes.', opts: ['predrilled', 'threaded', 'deep', 'clean'], a: 0 },
+    { q: 'Self-tapping screws form their own threads and do not require ______ holes.', opts: ['pre-threaded', 'preattached', 'deep', 'clean'], a: 0 },
     { q: 'Screws are generally NOT screwed into ______ holes.', opts: ['predrilled', 'threaded', 'plastic', 'wood'], a: 1 },
     { q: 'Slot head screws have a ______ groove.', opts: ['X-shaped', 'straight', 'round', 'star'], a: 1 },
     { q: 'Crosshead screws fit screwdrivers with an ______-shaped profile.', opts: ['S', 'X', 'L', 'T'], a: 1 },

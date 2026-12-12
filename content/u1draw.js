@@ -90,7 +90,7 @@ window.CHAPTERS.u1draw = {
     { q: 'At 1:10, 100 mm in real life = ______ mm on the drawing.', opts: ['100', '10', '1000', '1'], a: 1, why: 'تقسيم عشرة.' },
     { q: 'GA drawings show whole structures at a ______ scale.', opts: ['large', 'small', '1:1', 'enlarged'], a: 1, why: 'مقياس صغير.' },
     { q: 'Detail drawings use a ______ scale such as 1:5 or 1:2.', opts: ['tiny', 'large', 'zero', 'negative'], a: 1, why: 'مقياس كبير.' },
-    { q: 'Actual size is written as ______.', opts: ['1:1', '2:1', '1:100', '10:10'], a: 0, why: 'نفس الحجم.' },
+    { q: 'Actual size is written as ______.', opts: ['1:1', '2:1', '1:100', '1:10'], a: 0, why: 'نفس الحجم.' },
     { q: '2:1 means the part is drawn ______ than actual size.', opts: ['smaller', 'bigger', 'equal', 'lighter'], a: 1, why: 'مكبّر ضعفين.' },
     { q: 'Electrical circuits are usually shown as ______ drawings.', opts: ['schematic', 'scale', 'exploded', 'detail'], a: 0, why: 'تخطيطية مبسطة.' },
     { q: 'A map of a train network is an everyday ______.', opts: ['elevation', 'schematic', 'section', 'GA'], a: 1, why: 'مخطط تخطيطي.' },

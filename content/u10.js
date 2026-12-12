@@ -72,7 +72,7 @@ window.CHAPTERS.u10 = {
     ['net producer', 'منتِج صافي', 'ينتج أكثر مما يستهلك'], ['insufficient', 'غير كافٍ', 'أقل من المطلوب']
   ],
   questions: [
-    { q: 'Capacity is the amount of energy a grid needs to ______ to users.', opts: ['supply', 'sell', 'hide', 'waste'], a: 0, why: 'تزويد المستخدمين.' },
+    { q: 'Capacity is the maximum power a grid can ______ to users.', opts: ['supply', 'sell', 'hide', 'waste'], a: 0, why: 'تزويد المستخدمين.' },
     { q: 'The cumulative amount divided by hours gives the ______ consumption.', opts: ['peak', 'average', 'zero', 'double'], a: 1, why: 'المتوسط بالساعة.' },
     { q: 'The rate of consumption is the amount consumed at a particular ______.', opts: ['place', 'moment', 'price', 'voltage'], a: 1, why: 'معدل لحظي.' },
     { q: 'Consumption is not ______; it changes all the time.', opts: ['constant', 'measured', 'paid', 'lost'], a: 0, why: 'بيتقلب.' },
@@ -97,7 +97,7 @@ window.CHAPTERS.u10 = {
     { q: 'Average consumption = cumulative amount ÷ number of ______.', opts: ['users', 'hours', 'peaks', 'cables'], a: 1 },
     { q: 'Rate = amount consumed at a particular ______.', opts: ['place', 'moment', 'price', 'season'], a: 1 },
     { q: 'Peak demand is at evening ______.', opts: ['mealtimes', 'midnight', 'dawn', 'work start'], a: 0 },
-    { q: 'Off-peak is when demand is at its ______.', opts: ['highest', 'lowest', 'average', 'double'], a: 1 },
+    { q: 'Which demand level is associated with off-peak hours in the example?', opts: ['the peak', 'lower than the peak', 'always zero', 'above capacity'], a: 1 },
     { q: 'To meet demand means to ______ it.', opts: ['reduce', 'satisfy', 'ignore', 'double'], a: 1 },
     { q: 'Spare capacity = capability that is ______ used most of the time.', opts: ['always', 'not', 'fully', 'barely ever'], a: 1 },
     { q: 'Input − output = energy ______.', opts: ['gain', 'loss', 'peak', 'surplus'], a: 1 },

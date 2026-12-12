@@ -177,3 +177,23 @@ progress::-webkit-progress-bar{background:#e8ddc3;border-radius:20px}progress::-
 .q .qt{font-size:16px}.q .opt{min-height:44px}.hint{font-size:13px}.sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
 @media(max-width:350px){.wrap{padding-left:9px;padding-right:9px}.study-card{padding:10px}.player-row button{font-size:11px}.step-nav{padding-left:9px;padding-right:9px}}
 .player-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1.05fr) minmax(61px,.66fr)}
+
+/* Formal, self-hosted type. The Arabic and Latin faces work together in mixed text. */
+@font-face{font-family:StudyArabic;src:url('fonts/noto-arabic.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:StudyLatin;src:url('fonts/source-sans.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
+:root{--study-type:StudyLatin,StudyArabic,'Segoe UI',Arial,sans-serif}
+body,.en,.top .owner,.q .opt,.term .e{font-family:var(--study-type)}
+body{font-weight:450}.top .owner{font-weight:550;letter-spacing:.055em}.top h1{font-weight:650;letter-spacing:.01em}.home-intro h2,.lesson-title,.step-title{font-weight:680}.top .sub,.unit-label .en,.lesson-en{font-weight:500}.eyebrow,.badge,.back,.player-row button{font-weight:650}
+.study-card .arp,.quick-idea,.study-fold p{font-size:16px;line-height:1.85}.bilingual .enp{font-size:18px;line-height:1.55}.player-status{font-size:12px}.top .sub,.unit-label small{line-height:1.6}
+.q-wrap{padding-bottom:52px}.q-page-title{margin:6px 0;font-size:23px;line-height:1.45;color:var(--green);font-weight:700}.q-headnote{line-height:1.75;font-size:15px;margin:4px 0 12px;color:#4a534d}
+.q{padding:13px;margin:12px 0;border-radius:9px;border:1px solid #dfd5bc}.q .qt{font-size:18px;font-weight:650;line-height:1.45;text-align:left;overflow-wrap:anywhere}.q .qt .qno{color:#625124;margin-inline-end:.35em;font-variant-numeric:tabular-nums}
+.q .opt{font-size:16px;line-height:1.35;border-radius:7px;overflow-wrap:anywhere;color:#232b25}.q .opt:disabled{cursor:default;opacity:1}.q .opt .letter{color:#465a50;display:inline-block;min-width:1.5em;margin-inline-end:.45em;font-weight:650}
+.q .opt.sel{outline:2px solid #39614f;outline-offset:-2px;background:#edf2ec}.q .opt.ok{background:#eaf4eb;border-color:#397150;color:#214e35}.q .opt.bad{background:#fff0ee;border-color:#a94e45;color:#852d24}.q .opt:focus-visible,.q-index button:focus-visible{outline:2px solid #39614f;outline-offset:2px}
+.q .why,.transfer-answer{background:#eef3ed;border-inline-start:3px solid #4d7058;color:#25352b;font-size:15px;line-height:1.8;padding:9px 11px;border-radius:6px;margin:9px 0 0}.q .why strong{color:#244c37;font-weight:700}.q .why p,.transfer-answer p{margin:3px 0 0}.q .why bdi{font-weight:650;font-family:var(--study-type)}
+.q .result-label{color:#4b594f;font-size:13px;margin-top:3px}.q-index{background:#fffdf7;border:1px solid #ded3b7;border-radius:8px;margin:10px 0}.q-index summary,.transfer summary{cursor:pointer;color:#274d37;padding:10px;min-height:44px;font-weight:650}.q-index nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;padding:0 8px 8px}.q-index button{border:1px solid #d6daca;border-radius:5px;min-height:44px;background:#f5f8ef;color:#264b37;font-weight:650;font-variant-numeric:tabular-nums;font-size:15px}
+.q-extra{padding:10px 0}.q-extra h3{color:#274d37;margin:2px 0;font-weight:680}.q-transfer-title{font-weight:650;color:#29352e;margin:2px 0 7px}.q-transfer-en{font-size:18px;line-height:1.45;margin:3px 0 6px;text-align:left}.transfer{border:1px solid #ded3b7;border-radius:8px}.transfer-answer{margin:0 8px 8px}.q-summary{margin:12px 0;color:#29352e}.q-summary .scorebar{margin:0 0 6px}.exam-actions{display:grid;gap:8px}.test-submit:disabled{opacity:.65;cursor:default}
+
+.q .opt.en{font-family:var(--study-type)} .q:focus{outline:2px solid #6a785c;outline-offset:1px}
+.scorebar bdi,.scorebar b.en{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.q .opt{display:grid;grid-template-columns:1.3em minmax(0,1fr);align-items:center;column-gap:.55em}.q .opt .letter{margin:0;min-width:0}
+.course-clarification{background:#f2ebdc;border-inline-start:3px solid #9a7036;border-radius:6px;margin:8px 0;padding:8px 10px;color:#433729;font-size:15px;line-height:1.8}.course-clarification small{display:block;margin-block-start:4px;color:#5a4937}

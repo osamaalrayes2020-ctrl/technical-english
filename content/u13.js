@@ -73,7 +73,7 @@ window.CHAPTERS.u13 = {
     ['anodizing', 'أنودة', 'حماية الألمنيوم بأكسيده'], ['aluminium oxide', 'أكسيد الألمنيوم', 'أصلب من المعدن']
   ],
   questions: [
-    { q: 'Non-ferrous metals do not contain ______.', opts: ['iron', 'copper', 'zinc', 'tin'], a: 0, why: 'بدون حديد.' },
+    { q: 'Non-ferrous metals are not based on ______.', opts: ['iron', 'copper', 'zinc', 'tin'], a: 0, why: 'بدون حديد.' },
     { q: 'Duralumin is used in ______ manufacturing.', opts: ['car', 'aircraft', 'ship', 'bridge'], a: 1, why: 'الطائرات.' },
     { q: 'Duralumin contains 4.4% copper and 1.5% ______.', opts: ['zinc', 'magnesium', 'tin', 'lead'], a: 1, why: 'مغنيسيوم.' },
     { q: 'Aluminium alloyed with titanium gives very strong, ______ metals.', opts: ['heavy', 'lightweight', 'cheap', 'rusty'], a: 1, why: 'خفيفة الوزن.' },
@@ -81,7 +81,7 @@ window.CHAPTERS.u13 = {
     { q: 'Good ductility makes copper suitable for ______.', opts: ['pipes', 'nails', 'glass', 'engines'], a: 0, why: 'أنابيب.' },
     { q: 'Brass = copper + ______.', opts: ['tin', 'zinc', 'lead', 'silver'], a: 1, why: 'نحاس وزنك.' },
     { q: 'Bronze = copper + ______ (sometimes lead).', opts: ['zinc', 'tin', 'iron', 'gold'], a: 1, why: 'نحاس وقصدير.' },
-    { q: 'The best electrical conductor of all materials is ______.', opts: ['copper', 'silver', 'aluminium', 'gold'], a: 1, why: 'الفضة.' },
+    { q: 'At room temperature, the most electrically conductive of these metals is ______.', opts: ['copper', 'silver', 'aluminium', 'gold'], a: 1, why: 'الفضة.' },
     { q: 'Gold is highly ______-resistant.', opts: ['corrosion', 'heat', 'wear', 'shock'], a: 0, why: 'ما بيتآكل.' },
     { q: 'Plating means covering with a ______ layer of metal.', opts: ['thick', 'thin', 'hot', 'double'], a: 1, why: 'طبقة رفيعة.' },
     { q: 'Galvanizing is ______ plating.', opts: ['tin', 'zinc', 'silver', 'copper'], a: 1, why: 'زنك.' },
@@ -101,10 +101,10 @@ window.CHAPTERS.u13 = {
     { q: 'Plating protects steel from ______.', opts: ['heat', 'corrosion', 'bending', 'noise'], a: 1 },
     { q: 'Molten means ______.', opts: ['solid', 'liquid', 'gas', 'frozen'], a: 1 },
     { q: 'Electro-galvanizing is a type of ______.', opts: ['welding', 'electroplating', 'anodizing', 'casting'], a: 1 },
-    { q: 'The cathode is the ______ side.', opts: ['positive', 'negative', 'neutral', 'hot'], a: 1 },
-    { q: 'The anode is the ______ side.', opts: ['positive', 'negative', 'cold', 'soft'], a: 0 },
+    { q: 'In this electroplating cell, the cathode is the ______ side.', opts: ['positive', 'negative', 'neutral', 'hot'], a: 1 },
+    { q: 'In this electroplating cell, the anode is the ______ side.', opts: ['positive', 'negative', 'cold', 'soft'], a: 0 },
     { q: 'Current deposits zinc on the ______.', opts: ['anode', 'cathode', 'electrolyte', 'supply'], a: 1 },
-    { q: 'Anodizing deposits aluminium ______ on the anode.', opts: ['metal', 'oxide', 'zinc', 'paint'], a: 1 },
+    { q: 'Anodizing forms an aluminium ______ layer on the anode.', opts: ['metal', 'oxide', 'zinc', 'paint'], a: 1 },
     { q: 'Aluminium oxide is ______ than aluminium metal.', opts: ['softer', 'harder', 'heavier', 'cheaper'], a: 1 }
   ]
 };

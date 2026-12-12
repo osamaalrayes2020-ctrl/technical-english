@@ -78,7 +78,7 @@ window.CHAPTERS.u14poly = {
     ['stretched', 'متمدد', 'مشدود بالقوة'], ['original length', 'الطول الأصلي', 'قبل المد']
   ],
   questions: [
-    { q: 'Polymers are usually called by their common name: ______.', opts: ['plastic', 'metal', 'glass', 'wood'], a: 0, why: 'بلاستيك.' },
+    { q: 'Many synthetic polymers in everyday products are known as ______.', opts: ['plastic', 'metal', 'glass', 'wood'], a: 0, why: 'بلاستيك.' },
     { q: 'Polymer molecules contain huge numbers of atoms in long ______.', opts: ['lines', 'chains', 'dots', 'rings'], a: 1, why: 'سلاسل.' },
     { q: 'A water molecule has two hydrogen atoms and one ______ atom.', opts: ['carbon', 'oxygen', 'iron', 'nitrogen'], a: 1, why: 'H2O.' },
     { q: 'Rubber comes from ______, a liquid from rubber trees.', opts: ['latex', 'resin', 'oil', 'sap glue'], a: 0, why: 'اللاتكس.' },
@@ -91,7 +91,7 @@ window.CHAPTERS.u14poly = {
     { q: 'Polycarbonate makes strong, ______ panels.', opts: ['opaque', 'transparent', 'rusty', 'brittle'], a: 1, why: 'شفافة.' },
     { q: 'PVC is a cheaper plastic for window ______ and pipes.', opts: ['frames', 'glass', 'locks', 'paint'], a: 0, why: 'إطارات.' },
     { q: 'During cooling or mixing, thermosets ______.', opts: ['melt', 'cure', 'stretch', 'evaporate'], a: 1, why: 'تتصلّب نهائيًا.' },
-    { q: 'If a thermoset is heated after curing, it will ______.', opts: ['melt', 'burn', 'bend', 'shine'], a: 1, why: 'بيحرق.' },
+    { q: 'If heated well beyond its normal range, a cured thermoset may ______ rather than remelt.', opts: ['melt', 'burn', 'bend', 'shine'], a: 1, why: 'بيحرق.' },
     { q: 'Epoxy resins are used in very strong ______.', opts: ['adhesives', 'tyres', 'windows', 'fuels'], a: 0, why: 'لاصقة.' },
     { q: 'Polyimides are strong, flexible ______ in electric cables.', opts: ['conductors', 'insulators', 'cores', 'plugs'], a: 1, why: 'عوازل.' },
     { q: 'Engineering plastics are mostly especially strong ______.', opts: ['thermoplastics', 'thermosets', 'metals', 'liquids'], a: 0, why: 'ABS وبولي كربونات.' },

@@ -92,11 +92,11 @@ window.CHAPTERS.u17 = {
   ],
   questions: [
     { q: 'Hardwood usually comes from ______ trees.', opts: ['coniferous', 'deciduous', 'evergreen', 'palm'], a: 1, why: 'متساقطة الأوراق.' },
-    { q: 'Softwood comes from trees that stay ______ all year.', opts: ['leafless', 'green', 'short', 'dry'], a: 1, why: 'صنوبرية خضرا دائمًا.' },
+    { q: 'Many softwoods come from evergreen trees that stay ______ all year.', opts: ['leafless', 'green', 'short', 'dry'], a: 1, why: 'صنوبرية خضرا دائمًا.' },
     { q: 'Solid wood keeps its natural structure of grain and ______.', opts: ['resin', 'knots', 'plies', 'strands'], a: 1, why: 'العروق والعقد سليمة.' },
     { q: 'Engineered wood is made by ______ layers or particles together.', opts: ['burning', 'sawing', 'bonding', 'planing'], a: 2, why: 'لصق بالراتنج.' },
     { q: 'In industry, the British word for wood is ______.', opts: ['lumber', 'timber', 'log', 'plank'], a: 1, why: 'timber = BrE، lumber = AmE.' },
-    { q: 'In American English, timber means wood still ______.', opts: ['in boards', 'growing in trees', 'in the sawmill', 'planed'], a: 1, why: 'لسه بالأشجار.' },
+    { q: 'In the unit’s comparison with American lumber, timber can mean wood still ______.', opts: ['in boards', 'growing in trees', 'in the sawmill', 'planed'], a: 1, why: 'لسه بالأشجار.' },
     { q: '"Knot" is pronounced ______.', opts: ['/kənɒt/', '/not/', '/knɔːt/', '/nɒtə/'], a: 1, why: 'الـ k ساكتة.' },
     { q: 'Timber is cut to the required section at a ______.', opts: ['sawmill', 'factory floor', 'workshop site', 'forest'], a: 0, why: 'المنشرة.' },
     { q: 'Rough-sawn texture is produced by a ______ saw.', opts: ['hand', 'circular', 'band', 'chain'], a: 1, why: 'منشار دائري.' },
@@ -112,7 +112,7 @@ window.CHAPTERS.u17 = {
   ],
   exam: [
     { q: 'Deciduous trees lose their leaves in ______.', opts: ['spring', 'autumn', 'summer', 'winter only'], a: 1 },
-    { q: 'Coniferous trees remain ______ throughout the year.', opts: ['bare', 'green', 'flowering', 'dry'], a: 1 },
+    { q: 'Evergreen conifers remain ______ throughout the year.', opts: ['bare', 'green', 'flowering', 'dry'], a: 1 },
     { q: 'Solid wood = sawn wood whose natural structure remains ______.', opts: ['intact', 'broken', 'painted', 'laminated'], a: 0 },
     { q: 'Engineered wood is always made from ______ pieces or particles.', opts: ['single', 'multiple', 'burning', 'rotten'], a: 1 },
     { q: 'Lumber is the ______ English word.', opts: ['British', 'American', 'Australian', 'old'], a: 1 },

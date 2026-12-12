@@ -78,7 +78,7 @@ window.CHAPTERS.u6circ = {
     { q: 'After deformation, the tyre becomes a ______ of the same circle.', opts: ['chord', 'crown', 'radius', 'spiral'], a: 0, why: 'وتر مستقيم.' },
     { q: 'An arc is a ______ line.', opts: ['straight', 'curved', 'broken', 'parallel'], a: 1, why: 'منحني.' },
     { q: 'Between the same two points, a chord and an arc have ______ lengths.', opts: ['equal', 'different', 'zero', 'double'], a: 1, why: 'القوس أطول.' },
-    { q: 'The distance travelled in one wheel turn equals the tyre\'s ______.', opts: ['radius', 'circumference', 'bore', 'chord'], a: 1, why: 'المحيط.' },
+    { q: 'In the ideal no-slip circle model, the distance in one turn equals the tyre\'s ______.', opts: ['radius', 'circumference', 'bore', 'chord'], a: 1, why: 'المحيط.' },
     { q: 'The ______ is measured from the centre to the outside edge.', opts: ['diameter', 'radius', 'chord', 'crown'], a: 1, why: 'نصف القطر.' },
     { q: 'A constant-radius curve: road edges follow ______ of a circle.', opts: ['chords', 'arcs', 'tangents', 'spokes'], a: 1, why: 'أقواس.' },
     { q: 'Two circles with the same centre are ______.', opts: ['concentric', 'identical', 'deformed', 'parallel'], a: 0, why: 'متحدة المركز.' },
@@ -86,7 +86,7 @@ window.CHAPTERS.u6circ = {
     { q: 'The outside width of a pipe is the ______ diameter.', opts: ['inside', 'outside', 'mean', 'true'], a: 1, why: 'OD.' },
     { q: 'The top of the outside of a horizontal pipe is the ______.', opts: ['invert', 'crown', 'bore', 'chord'], a: 1, why: 'التاج.' },
     { q: 'The bottom of the inside of a horizontal pipe is the ______.', opts: ['crown', 'arc', 'invert', 'rim'], a: 2, why: 'العكس.' },
-    { q: 'Which point CANNOT touch the liquid inside the pipe?', opts: ['invert', 'crown', 'bore', 'inner wall'], a: 1, why: 'crown عالوجه الخارجي.' },
+    { q: "In this lesson's diagram, which named point is on the outside of the pipe?", opts: ['invert', 'crown', 'bore', 'inner wall'], a: 1, why: 'crown عالوجه الخارجي.' },
     { q: 'Wall thickness at the bottom + invert-to-crown distance = ______ diameter.', opts: ['inside', 'outside', 'zero', 'nominal'], a: 1, why: 'OD.' }
   ],
   exam: [

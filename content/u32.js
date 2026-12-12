@@ -20,7 +20,7 @@ window.CHAPTERS.u32 = {
         {
           en: 'When the loads and reactions acting on a member are equal, we say it is in equilibrium. Structures that are designed not to move — to stay in equilibrium — are called statically determinate structures.',
           ar: 'لما تكون الأحمال وردّات الفعل المؤثرة على عضو متساوية، منقول إنه في حالة اتزان (equilibrium). المنشآت المصمّمة إنها ما تتحرّك — تضلّ متزنة — اسمها منشآت محددة ساكنيًا (statically determinate structures).',
-          simple: 'equilibrium = القوى متوازنة = لا حركة. كل بناية قائمة هي statically determinate: أحمالها وردّات أفعالها متساوية.',
+          simple: 'الاتزان: القوى والعزوم تتوازن. إذا معادلات الاتزان وحدها بتكفي حتى تحسب ردود الأفعال المجهولة، المنشأ محدد استاتيكيًا.',
           audio: 'audio/u32_s02.mp3',
           keys: ['equilibrium', 'statically determinate']
         }
@@ -73,8 +73,8 @@ window.CHAPTERS.u32 = {
   ],
   terms: [
     ['structural member', 'عضو إنشائي', 'جزء من منشأة'], ['reaction', 'ردّة فعل', 'قوة مساوية ومعاكسة للحمل'],
-    ['counteract', 'يعاكس', 'يقاوم تأثير قوة'], ['equilibrium', 'اتزان', 'الأحمال وردّات الأفعال متساوية'],
-    ['statically determinate', 'محدد ساكنيًا', 'منشأة مصمّمة تبقى متزنة'],
+    ['counteract', 'يعاكس', 'يقاوم تأثير قوة'], ['equilibrium', 'اتزان', 'محصلة القوى ومجموع العزوم صفر'],
+    ['statically determinate', 'محدد ساكنيًا', 'مجهولات ردود الأفعال تُحسب بمعادلات الاتزان وحدها'],
     ['component forces', 'قوى مكوِّنة', 'القوى الجزئية قبل الجمع'], ['resultant force', 'قوة محصلة', 'قوة تساوي مجموع القوى'],
     ['gravity', 'جاذبية', 'قوة سحب الأرض عموديًا لتحت'], ['centre of gravity', 'مركز الجاذبية', 'نقطة وهمية يتركّز عندها الوزن'],
     ['imaginary point', 'نقطة وهمية', 'غير حقيقية، للتبسيط'], ['frame', 'إطار/هيكل', 'أعضاء نحيفة مجمّعة'],
@@ -90,7 +90,7 @@ window.CHAPTERS.u32 = {
     { q: 'A load on a member causes a ______ acting in the opposite direction.', opts: ['reaction', 'resultant', 'tie', 'truss'], a: 0, why: 'reaction = قوة مساوية معاكسة.' },
     { q: 'The reaction ______ the load and stops the member from moving.', opts: ['doubles', 'counteracts', 'ignores', 'twists'], a: 1, why: 'counteract = تعاكس.' },
     { q: 'When loads and reactions are equal, the member is in ______.', opts: ['tension', 'equilibrium', 'torsion', 'failure'], a: 1, why: 'equilibrium = اتزان.' },
-    { q: 'Structures designed not to move are called ______.', opts: ['pin-jointed', 'statically determinate', 'trusses', 'slender'], a: 1, why: 'statically determinate = ثابتة متزنة.' },
+    { q: 'Structures whose unknown reactions can be found using equilibrium equations alone are ______.', opts: ['pin-jointed', 'statically determinate', 'trusses', 'slender'], a: 1, why: 'معادلات الاتزان وحدها تكفي لإيجاد ردود الأفعال.' },
     { q: 'A resultant force equals ______.', opts: ['the smallest force', 'all component forces together', 'gravity only', 'the reaction only'], a: 1, why: 'resultant = محصلة كل القوى.' },
     { q: 'Gravity acts ______.', opts: ['horizontally', 'vertically downwards', 'upwards', 'in circles'], a: 1, why: 'الجاذبية عمودية لتحت.' },
     { q: 'Engineers assume gravity acts on one imaginary point called the ______.', opts: ['neutral axis', 'centre of gravity', 'pin joint', 'fulcrum only'], a: 1, why: 'centre of gravity = مركز الجاذبية.' },
@@ -107,7 +107,7 @@ window.CHAPTERS.u32 = {
   exam: [
     { q: 'A reaction is ______ to the load and acts in the ______ direction.', opts: ['equal / opposite', 'double / same', 'equal / same', 'half / opposite'], a: 0 },
     { q: 'Equilibrium means the member ______.', opts: ['moves slowly', 'does not move', 'deforms', 'buckles'], a: 1 },
-    { q: 'Statically determinate structures are designed to ______.', opts: ['flex', 'stay in equilibrium', 'sway', 'vibrate'], a: 1 },
+    { q: 'For a statically determinate structure, the equilibrium equations ______ to solve the unknown reactions.', opts: ['never apply', 'are sufficient', 'always require deformation data', 'are not needed'], a: 1 },
     { q: 'The resultant is a force equal to ______.', opts: ['gravity', 'all component forces together', 'the reaction', 'zero always'], a: 1 },
     { q: 'The centre of gravity is ______.', opts: ['always inside the object', 'an imaginary point where weight is assumed to act', 'a type of joint', 'a load'], a: 1 },
     { q: 'For a ring-shaped object, the centre of gravity is ______.', opts: ['in the material', 'outside the material', 'at the edge', 'impossible'], a: 1 },

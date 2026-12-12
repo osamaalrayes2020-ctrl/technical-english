@@ -73,7 +73,7 @@ window.CHAPTERS.u16 = {
     { q: 'Fine aggregate is ______.', opts: ['gravel', 'sand', 'cement', 'steel'], a: 1, why: 'ناعم = رمل. خشن = حصى.' },
     { q: 'Coarse aggregate is ______.', opts: ['sand', 'gravel', 'water', 'plasticizer'], a: 1, why: 'خشن = حصى (gravel).' },
     { q: 'When water is added to cement, the cement begins to ______.', opts: ['evaporate', 'set', 'rust', 'pour'], a: 1, why: 'set = يشتدّ (تفاعل كيميائي).' },
-    { q: 'Structural strength is generally reached after ______.', opts: ['7 hours', '2 days', '28 days', '1 year'], a: 2, why: '28-day strength = نقطة معتمدة.' },
+    { q: 'A common reference age for testing concrete strength is ______.', opts: ['7 hours', '2 days', '28 days', '1 year'], a: 2, why: '28-day strength = نقطة معتمدة.' },
     { q: 'A 1:2:4 mix means one part cement, two parts fine aggregate and four parts ______.', opts: ['water', 'coarse aggregate', 'steel', 'sand'], a: 1, why: '1 أسمنت : 2 رمل : 4 حصى.' },
     { q: 'Batching means proportions are measured by ______.', opts: ['volume', 'weight', 'color', 'time'], a: 1, why: 'خلط دقيق = بالوزن.' },
     { q: 'Excess water ______ the strength of concrete.', opts: ['increases', 'reduces', 'does not change', 'doubles'], a: 1, why: 'مي زايدة = مقاومة أقل.' },
@@ -84,8 +84,8 @@ window.CHAPTERS.u16 = {
     { q: 'Formwork is also called ______.', opts: ['shuttering', 'batching', 'prestressing', 'gravel'], a: 0, why: 'شدّة = formwork = shuttering.' },
     { q: 'Formwork contains the concrete until it has ______.', opts: ['dried fully', 'set', 'been poured twice', 'cooled'], a: 1, why: 'لحد ما تشتدّ.' },
     { q: 'Concrete cast in its final position is ______.', opts: ['precast', 'in-situ', 'prestressed', 'batched'], a: 1, why: 'in-situ = بالموقع.' },
-    { q: 'Precast elements are cast ______.', opts: ['on site', 'at a factory', 'underwater', 'by hand only'], a: 1, why: 'مسبقة الصب = بالمصنع.' },
-    { q: 'In prestressing, tension is applied to the ______.', opts: ['formwork', 'reinforcing bars', 'gravel', 'water'], a: 1, why: 'شد الحديد قبل/بعد الصب.' },
+    { q: 'In the unit example, precast elements are cast ______.', opts: ['on site', 'at a factory', 'underwater', 'by hand only'], a: 1, why: 'مسبقة الصب = بالمصنع.' },
+    { q: 'In the unit pretensioning example, tension is applied to the ______.', opts: ['formwork', 'reinforcing bars', 'gravel', 'water'], a: 1, why: 'شد الحديد قبل/بعد الصب.' },
     { q: 'After the concrete sets, prestressed bars become ______.', opts: ['loose', 'trapped in tension', 'removed', 'rusted'], a: 1, why: 'محبوسة مشدودة = قوة مخزّنة.' },
     { q: 'Prestressing increases resistance to ______.', opts: ['bending forces', 'fire', 'water', 'color fading'], a: 0, why: 'الهدف: مقاومة الانحناء.' }
   ],
@@ -102,7 +102,7 @@ window.CHAPTERS.u16 = {
     { q: 'Formwork is made from steel or ______.', opts: ['timber', 'glass', 'gravel', 'sand'], a: 0 },
     { q: 'In-situ concrete is cast ______.', opts: ['at a factory', 'in its final position', 'in trucks', 'off site'], a: 1 },
     { q: 'Precast concrete is delivered ready for ______.', opts: ['demolition', 'assembly', 'painting', 'batching'], a: 1 },
-    { q: 'In prestressing, the bars are held ______ while concrete is poured.', opts: ['in compression', 'in tension', 'loose', 'cold'], a: 1 },
+    { q: 'In the pretensioning example, the bars are held ______ while concrete is poured.', opts: ['in compression', 'in tension', 'loose', 'cold'], a: 1 },
     { q: 'Trapped tension increases resistance to ______.', opts: ['bending', 'fire', 'sound', 'weight'], a: 0 }
   ]
 };

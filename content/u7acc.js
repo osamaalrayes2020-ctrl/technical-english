@@ -89,7 +89,7 @@ window.CHAPTERS.u7acc = {
     { q: 'All production processes are imprecise to a certain ______.', opts: ['extent', 'price', 'color', 'speed'], a: 0, why: 'درجة معينة.' },
     { q: 'Components from the same design will ______ in size.', opts: ['vary', 'vanish', 'melt', 'shrink to zero'], a: 0, why: 'تتفاوت.' },
     { q: 'The variation may only be a few hundredths of a ______.', opts: ['metre', 'millimetre', 'kilometre', 'litre'], a: 1, why: 'بالملم.' },
-    { q: 'Tolerances are acceptable variations in ______.', opts: ['precision', 'color', 'weight', 'price'], a: 0, why: 'بالدقة.' },
+    { q: 'Tolerances specify acceptable departures from the nominal ______.', opts: ['dimension', 'color', 'weight', 'price'], a: 0, why: 'بالدقة.' },
     { q: 'A tolerance specifies a ______ of acceptable sizes.', opts: ['range', 'list', 'photo', 'guess'], a: 0, why: 'نطاق.' },
     { q: 'Deviation means ______ from a precise size.', opts: ['difference', 'distance', 'decoration', 'deletion'], a: 0, why: 'فرق.' },
     { q: '88 ±0.05 mm: permissible minimum is ______.', opts: ['87.94', '87.95', '88.06', '88.10'], a: 1, why: '88 − 0.05.' },
