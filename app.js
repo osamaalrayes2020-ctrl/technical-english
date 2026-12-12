@@ -30,58 +30,105 @@ fetch('switch.json', { cache: 'no-store' }).then(r => r.json()).then(sw => {
   }
 }).catch(() => {});
 
-/* ---------- audio: lazy load into te-audio cache, blob playback ---------- */
-const _blobs = {};
-function loadAudio(url) {
-  if (!url) return Promise.reject(new Error('no url'));
-  if (_blobs[url]) return Promise.resolve(_blobs[url]);
-  return (async () => {
-    let r = null;
-    try {
-      if (root.caches) {
-        const c = await caches.open('te-audio');
-        r = await c.match(url, { ignoreSearch: true });
-        if (!r) { const f = await fetch(url); if (!f.ok) throw new Error('http ' + f.status); try { await c.put(url, f.clone()); } catch (e) {} r = f; }
-      }
-    } catch (e) { r = null; }
-    if (!r) { r = await fetch(url); if (!r.ok) throw new Error('http ' + r.status); }
-    const buf = await r.arrayBuffer();
-    if (!buf.byteLength) throw new Error('empty');
-    return (_blobs[url] = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' })));
-  })();
-}
-
-/* ---------- karaoke player (proportional timing) ---------- */
-let cur = null; // current player {stop}
-function playKaraoke(url, words, onState) {
-  if (cur) cur.stop();
-  let dead = false, aud = null, raf = 0;
-  const stop = () => { dead = true; cancelAnimationFrame(raf); try { if (aud) { aud.onended = aud.onerror = null; aud.pause(); } } catch (e) {} if (cur && cur.ctl === ctl) cur = null; };
-  const ctl = { stop };
-  cur = { stop, ctl };
-  const mark = f => {
-    if (!words.length) return;
-    const i = Math.min(words.length - 1, Math.floor(f * words.length));
-    words.forEach((w, k) => w.className = 'w' + (w.classList.contains('key') ? ' key' : '') + (k === i ? ' now' : k < i ? ' done' : ''));
+/* ---------- narration: start inside the tap, including on Safari ---------- */
+let cur = null;
+const timeLabel = n => Number.isFinite(n) ? Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0') : '0:00';
+function player(url, words = []) {
+  const status = h('span', { class: 'player-status', role: 'status' }, 'جاهز للاستماع');
+  const times = h('span', { class: 'audio-times en', 'aria-hidden': 'true' }, '0:00');
+  const seek = h('input', { class: 'seek', type: 'range', min: '0', max: '100', step: '.1', value: '0', 'aria-label': 'موضع التشغيل', disabled: '' });
+  const speed = h('select', { class: 'speed', 'aria-label': 'سرعة الصوت' },
+    [0.75, 1, 1.25, 1.5].map(n => h('option', { value: n }, n + '×')));
+  speed.value = String(store.get('speed', 1));
+  let ctl = null, aud = null, state = 'ready', marked = -1;
+  const toggle = h('button', { class: 'audio-play', type: 'button', onclick: tap }, '▶ اسمع الشرح');
+  const stopBtn = h('button', { class: 'audio-stop', type: 'button', disabled: '', onclick: () => ctl && ctl.stop() }, '■ أوقف وأعد للصفر');
+  const set = (next, text, action) => {
+    state = next;
+    status.textContent = text;
+    toggle.textContent = action;
+    stopBtn.disabled = !['loading', 'playing', 'paused'].includes(next);
   };
-  onState('loading');
-  loadAudio(url).then(src => {
-    if (dead) return;
-    aud = new Audio(src);
-    aud.onended = () => { mark(1); stop(); onState('ended'); };
-    aud.onerror = () => { stop(); onState('error'); };
-    aud.play().then(() => {
-      onState('playing');
-      const tick = () => {
-        if (dead) return;
-        const d = isFinite(aud.duration) && aud.duration > 0 ? aud.duration : 1;
-        mark(Math.min(0.99, aud.currentTime / d));
-        raf = requestAnimationFrame(tick);
+  function clearMarks() {
+    if (marked >= 0) words.forEach(w => w.classList.remove('now', 'done'));
+    marked = -1;
+  }
+  function reflect() {
+    if (!aud) return;
+    const d = aud.duration;
+    const known = Number.isFinite(d) && d > 0;
+    seek.disabled = !known;
+    seek.value = known ? 100 * aud.currentTime / d : 0;
+    times.textContent = timeLabel(aud.currentTime) + (known ? ' / ' + timeLabel(d) : '');
+    if (!words.length || !known || (aud.currentTime === 0 && aud.paused)) return;
+    const i = Math.min(words.length - 1, Math.floor(aud.currentTime / d * words.length));
+    if (marked === i) return;
+    marked = i;
+    words.forEach((w, k) => { w.classList.toggle('now', k === i); w.classList.toggle('done', k < i); });
+  }
+  function tap() {
+    if (!url) return;
+    if (ctl && (state === 'playing' || state === 'loading')) {
+      aud.pause();
+      set('paused', 'الصوت متوقّف مؤقتًا', '▶ كمّل');
+      return;
+    }
+    if (!ctl) {
+      if (cur) cur.stop();
+      const media = h('audio', { preload: 'none', playsinline: '' });
+      aud = media;
+      box.append(media);
+      media.src = url;
+      const mine = { stop() {
+        if (ctl !== mine) return;
+        ctl = null;
+        aud = null;
+        if (cur === mine) cur = null;
+        media.pause();
+        media.removeAttribute('src');
+        media.load();
+        media.remove();
+        clearMarks();
+        seek.value = 0;
+        seek.disabled = true;
+        times.textContent = '0:00';
+        set('ready', 'جاهز للاستماع', '▶ اسمع الشرح');
+      } };
+      ctl = cur = mine;
+      const active = () => ctl === mine;
+      const fail = () => {
+        if (!active()) return;
+        mine.stop();
+        set('error', 'الصوت ما فتح. تأكّد من الاتصال وجرّب كمان مرة.', '↻ جرّب مرة ثانية');
       };
-      tick();
-    }).catch(() => { stop(); onState('error'); });
-  }).catch(() => { stop(); onState('error'); });
-  return ctl;
+      media.addEventListener('playing', () => { if (active() && !media.paused) set('playing', 'الصوت شغّال', 'Ⅱ وقّف مؤقتًا'); });
+      media.addEventListener('waiting', () => { if (active() && !media.paused) set('loading', 'جاري تحميل الصوت…', 'Ⅱ وقّف مؤقتًا'); });
+      media.addEventListener('pause', () => { if (active() && !media.ended && media.paused) set('paused', 'الصوت متوقّف مؤقتًا', '▶ كمّل'); });
+      media.addEventListener('ended', () => { if (active()) { clearMarks(); set('ended', 'خلص الشرح', '↻ اسمع من الأول'); } });
+      media.addEventListener('error', fail);
+      ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(e => media.addEventListener(e, () => { if (active()) reflect(); }));
+    }
+    if (aud.ended) aud.currentTime = 0;
+    set('loading', 'جاري تحميل الصوت…', 'Ⅱ وقّف مؤقتًا');
+    const media = aud, mine = ctl;
+    media.playbackRate = Number(speed.value) || 1;
+    // Do not await a download or another promise before play(); iOS needs this tap.
+    media.play().catch(err => {
+      if (ctl !== mine || err.name === 'AbortError') return;
+      mine.stop();
+      set('error', 'الصوت ما فتح. تأكّد من الاتصال وجرّب كمان مرة.', '↻ جرّب مرة ثانية');
+    });
+  }
+  seek.addEventListener('input', () => { if (aud && Number.isFinite(aud.duration)) aud.currentTime = +seek.value * aud.duration / 100; });
+  speed.addEventListener('change', () => {
+    store.set('speed', Number(speed.value));
+    if (aud) aud.playbackRate = Number(speed.value) || 1;
+  });
+  const box = h('div', { class: 'step-player' },
+    h('div', { class: 'player-row' }, toggle, stopBtn, speed),
+    h('div', { class: 'player-track' }, seek, times), status);
+  if (!url) { toggle.disabled = true; status.textContent = 'هذا الجزء بدون تسجيل'; }
+  return box;
 }
 
 /* ---------- word dictionary ---------- */
@@ -547,19 +594,18 @@ ${bar(190,120,70,16)}${bar(200,140,70,16)}
 </svg>`;
   },
   drawscale() {
-    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-<rect width="320" height="200" fill="#fffdf6" rx="10"/>
-<text x="160" y="16" font-size="10.5" fill="#1c2340" text-anchor="middle" font-family="Georgia" font-weight="bold">المقياس: حجم الرسم نسبة للحقيقة</text>
-<rect x="40" y="34" width="240" height="10" fill="#8a8f98"/>
-<text x="160" y="30" font-size="9" fill="#6f6a5c" text-anchor="middle">جسم حقيقي 100 مم</text>
-<rect x="40" y="66" width="24" height="10" fill="#b3261e"/>
-<text x="76" y="75" font-size="9" fill="#b3261e">1:10 ← 10 مم عالرسم (GA)</text>
-<rect x="40" y="92" width="120" height="10" fill="#1e7a4f"/>
-<text x="172" y="101" font-size="9" fill="#1e7a4f">1:5 ← مقياس كبير (detail)</text>
-<rect x="40" y="118" width="240" height="10" fill="#c9a227" style="opacity:0;animation:fadein 1s .3s forwards"/>
-<text x="160" y="142" font-size="9" fill="#b8933d" text-anchor="middle" style="opacity:0;animation:fadein 1s .3s forwards">1:1 = actual size · 2:1 = مكبّر ضعفين</text>
-<text x="160" y="170" font-size="9.5" fill="#1c2340" text-anchor="middle">GA بناية 1:100 · detail قطعة 1:5 أو 1:2</text>
-<text x="160" y="188" font-size="9" fill="#6f6a5c" text-anchor="middle">schematic: مبسّط بلا أحجام (دوائر كهربا، شبكات مواسير)</text>
+    return `<svg viewBox="0 0 320 218" role="img" aria-labelledby="scale-title" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="218" fill="#fffdf6" rx="10"/>
+<text id="scale-title" x="160" y="19" font-size="13" fill="#183d33" text-anchor="middle" font-weight="bold">كيف بيغيّر المقياس طول الرسمة؟</text>
+<text x="160" y="45" font-size="12" fill="#25342f" text-anchor="middle" direction="rtl">الطول الحقيقي: 100 ملم</text>
+<rect x="40" y="53" width="240" height="12" rx="3" fill="#62736c"/>
+<text x="160" y="87" font-size="12" fill="#803e37" text-anchor="middle" direction="rtl">الطول بالرسم: 10 ملم عند مقياس <tspan direction="ltr" unicode-bidi="embed">1:10</tspan></text>
+<rect x="40" y="95" width="24" height="12" rx="3" fill="#ab4238"/>
+<text x="160" y="129" font-size="12" fill="#184e3b" text-anchor="middle" direction="rtl">الطول بالرسم: 20 ملم عند مقياس <tspan direction="ltr" unicode-bidi="embed">1:5</tspan></text>
+<rect x="40" y="137" width="48" height="12" rx="3" fill="#236049"/>
+<text x="160" y="171" font-size="12" fill="#64441c" text-anchor="middle" direction="rtl">الطول بالرسم: 100 ملم عند مقياس <tspan direction="ltr" unicode-bidi="embed">1:1</tspan></text>
+<rect x="40" y="179" width="240" height="12" rx="3" fill="#9c6c2b" style="opacity:0;animation:fadein .7s .2s forwards"/>
+<text x="160" y="209" font-size="11" fill="#25342f" text-anchor="middle">كل الأعمدة بتُمثّل نفس الشي، بأحجام مختلفة.</text>
 </svg>`;
   },
   viewtypes() {
@@ -1198,120 +1244,176 @@ function diagramBox(key, cap) {
 
 /* ---------- views ---------- */
 const app = $('#app');
+const unitNumber = c => Number((c.unit.match(/\d+/) || [999])[0]);
+const courses = Object.values(root.CHAPTERS || {}).sort((a, b) => unitNumber(a) - unitNumber(b));
+const groups = [
+  ['من الرسم إلى القياس', 'الوحدات 1 إلى 10', c => unitNumber(c) <= 10],
+  ['المواد الهندسية', 'الوحدات 11 إلى 17', c => unitNumber(c) >= 11 && unitNumber(c) <= 17],
+  ['التثبيت واللحام', 'الوحدات 26 إلى 28', c => unitNumber(c) >= 26 && unitNumber(c) <= 28],
+  ['القوى والمنشآت', 'الوحدات 30 إلى 32', c => unitNumber(c) >= 30]
+];
+const takeaway = {
+  u1draw: 'ابدأ بسؤالين: هل الرسم مبيّن الحجم الحقيقي؟ ومن أي جهة عم نشوفه؟ المقياس بجاوب عن الحجم، والمنظور بجاوب عن جهة النظر.',
+  u2design: 'المشروع ببلّش بفكرة تقريبية. الفريق بيراجعها ويعدّلها، وبعدها بتصير رسومات أوضح يقدر الناس يشتغلوا منها.',
+  u3: 'قبل ما تختار الحل، اعرف شو المطلوب وشو القيود. بعدين استخدم الحسابات لتتأكد إنّ الحل بيشتغل وبيظل آمن.',
+  u4: 'القياس مش رقم بس. لازم تعرف من وين بلّشت تقيس وبأي اتجاه. الرف بدك إياه أفقي، والعمود بدك إياه رأسي.',
+  u5loc: 'بدك تنقل مكان نقطة من المخطط للأرض؟ ثبّت نقطة مرجعية أول، وبعدين استخدم المسافات أو خطوط الشبكة.',
+  u6circ: 'نص القطر من المركز للحافة، والقطر من حافة لحافة مرورًا بالمركز. بالماسورة اسأل كمان: القطر من جوّا ولا من برّا؟',
+  u7acc: 'مش كل فرق صغير عيب. إذا القياس داخل حدود التسامح فهو مقبول. وإذا قطعتين بدهم يركبوا مع بعض، حدّد لو المطلوب فراغ أو تركيب مشدود.',
+  u10: 'السعة: قديش النظام بيقدر يوصل. الطلب: قديش الناس بحاجة. الكفاءة: قديش من الشي اللي دخل طلع بشكل مفيد.',
+  u5mat: 'اختيار المادة بيعتمد على شغلها. ميّز بين المعدن وغير المعدن، وبين مادة واحدة ومواد مجمّعة عشان تعطينا خواص مختلفة.',
+  u12: 'الصلب أساسه حديد. تغيير الكربون أو إضافة عناصر ثانية بغيّر خواصه، والصدأ واحد من أسباب تدهوره.',
+  u13: 'الألمنيوم والنحاس أمثلة على معادن لا حديدية. أحيانًا ما بنحتاج نصنع القطعة منها كلها؛ طبقة طلاء بتعطي السطح الخاصية المطلوبة.',
+  u14poly: 'البوليمر زي سلسلة طويلة من وحدات صغيرة. بعض اللدائن بتلين لما نسخّنها من جديد، وبعضها بعد التصلّب ما بيرجع ينصهر بنفس الطريقة.',
+  u15: 'السيراميك والزجاج ممكن يكونوا قاسيين، ومع هيك ينكسروا فجأة. قارن بين خواص المادة قبل ما تختار وين تستخدمها.',
+  u16: 'الخرسانة قوية بالضغط وأضعف بالشد. عشان هيك بنضيف فولاذ التسليح بالمناطق اللي ممكن تتعرّض للشد.',
+  u17: 'الخشب ممكن نستخدمه قطع مصمتة، أو نصنّع ألواح من طبقات أو أجزاء. اتجاه الألياف وطريقة التصنيع بيفرقوا باستعماله.',
+  u26: 'البرغي والصامولة بمسكوا القطع مع بعض. الشدّ المسبق بيكبسهم على بعض، والرنقة ممكن توزّع الضغط تحت الرأس أو الصامولة.',
+  u27: 'البرغي ممكن تمسكه بسنّه مباشرة، أو تحتاج وتد حسب سطح التثبيت. البرشام غالبًا بيعمل وصلة دائمة.',
+  u28: 'اللحام بيوصل قطع من دون براغي. الطريقة اللي بتختارها بتأثّر على مصدر الحرارة وحماية منطقة اللحام.',
+  u30: 'الحِمل هو القوة اللي بتأثّر على القطعة. الإجهاد هو القوة على مساحة، والانفعال هو التغيّر بالطول مقارنة بالطول الأصلي.',
+  u31: 'القوة ممكن تشدّ أو تضغط أو تحني القطعة. بعض التشوّه بيروح لما نشيل القوة، وبعضه بضلّ أو بينتهي بفشل القطعة.',
+  u32: 'عشان المنشأ يكون متّزن، لازم القوى وعزومها تتوازن. المحصّلة بتجمع أثر القوى، والجمالون بيوزّعها بين قضبانه.'
+};
+const termFix = {
+  dimensions: 'تحديد المواقع بالأبعاد',
+  metalsnon: 'المعادن والمواد غير المعدنية'
+};
+const sectionTitle = sec => termFix[sec.id] || sec.arTitle || sec.title;
 let view = { name: 'home' };
-function go(v) { if (cur) cur.stop(); closeSheet(); view = v; render(); root.scrollTo(0, 0); }
-function header(sub) {
-  return h('header', { class: 'top' },
-    h('div', { class: 'stars' }, '✦ ✦ ✦'),
-    h('div', { class: 'owner en' }, 'Osama Alrayyes'),
-    h('div', { class: 'rule' }),
-    h('h1', null, 'Technical English'),
-    h('div', { class: 'sub' }, sub || 'هندسة بالإنجليزي — شرح صوتي، كاريوكي، بطاقات وامتحانات'));
+function go(v, focus = false) {
+  if (cur) cur.stop();
+  closeSheet();
+  view = v;
+  render();
+  root.scrollTo(0, 0);
+  if (focus) $('.step-title', app)?.focus({ preventScroll: true });
 }
-
+function header() {
+  return h('header', { class: 'top' }, h('div', { class: 'owner en' }, 'Osama Alrayyes'),
+    h('h1', { class: 'en' }, 'Technical English'),
+    h('div', { class: 'sub' }, 'مراجعة الإنجليزي التقني'));
+}
+function stepsFor(ch) {
+  const rows = [{ kind: 'intro', title: 'فكرة الوحدة' }];
+  ch.sections.forEach(sec => sec.paras.forEach((p, pi) => {
+    const keys = SECTION_DIAGRAM[sec.id] || [];
+    const diagrams = [...(pi === 0 ? keys.slice(0, 1) : []), ...(pi === sec.paras.length - 1 ? keys.slice(1) : [])];
+    rows.push({ kind: 'para', title: sectionTitle(sec), sec, p, pi, diagrams });
+  }));
+  (ch.examples || []).forEach((ex, ei) => rows.push({ kind: 'example', title: ex.title, ex, ei }));
+  return rows;
+}
+function currentStep(ch, step) {
+  const n = Number(step ?? store.get('step.' + ch.id, 0));
+  return Number.isInteger(n) ? Math.max(0, Math.min(stepsFor(ch).length - 1, n)) : 0;
+}
+function openStep(ch, step, focus = false) {
+  const ix = currentStep(ch, step);
+  store.set('last', ch.id);
+  store.set('step.' + ch.id, ix);
+  go({ name: 'ch', id: ch.id, step: ix, session: true }, focus);
+}
 function home() {
-  const w = h('div', { class: 'wrap' });
-  const num = id => { const m = (root.CHAPTERS[id].unit || '').match(/\d+/); return m ? +m[0] : 999; };
-  const ids = Object.keys(root.CHAPTERS || {}).sort((a, b) => num(a) - num(b));
-  ids.forEach(id => {
-    const c = root.CHAPTERS[id];
-    const done = (store.get('q.' + id, {}) || {});
-    const nQ = c.questions.length, nOk = Object.values(done).filter(x => x === 1).length;
-    w.append(h('button', { class: 'ch-card', onclick: () => go({ name: 'ch', id }) },
-      h('span', { class: 'num en' }, c.unit),
-      h('h3', { class: 'en' }, c.title),
-      h('div', { class: 'ar' }, c.arTitle),
-      h('div', { class: 'meta' }, `${c.sections.length} أقسام · ${nQ} سؤال تدريب · ${c.exam.length} سؤال امتحان` + (nOk ? ' · تقدّمك ' + nOk + '/' + nQ : ''))));
-  });
-  w.append(h('p', { class: 'hint' }, 'فصول إضافية بتنضاف تباعًا من ملفات د. Jawdat Abu Taha.'));
-  return w;
-}
-
-function chapterView(ch) {
-  const w = h('div', { class: 'wrap' });
-  const dict = dictFor(ch);
-  w.append(h('button', { class: 'back', onclick: () => go({ name: 'home' }) }, '→ رجوع'));
-  w.append(h('h2', { class: 'sec en' }, ch.unit + ': ' + ch.title));
-  w.append(h('div', { class: 'hint' }, ch.arTitle));
-  // intro
-  if (ch.intro) {
-    const st = h('span', { class: 'st' }, '');
-    w.append(h('div', { class: 'para' },
-      h('div', { class: 'arp' }, ch.intro.ar),
-      h('div', { class: 'player' },
-        h('button', { class: 'pbtn', onclick: ev => audioBtn(ev.target, ch.intro.audio, [], st) }, '🔊 اسمع المقدمة'), st)));
-  }
-  // tools bar
-  const t = h('div', { class: 'bar' });
-  t.append(
-    h('button', { class: 'btn gold', onclick: () => go({ name: 'practice', id: ch.id }) }, '📝 تدريب (' + ch.questions.length + ')'),
-    h('button', { class: 'btn', onclick: () => go({ name: 'exam', id: ch.id }) }, '⏱ امتحان (' + ch.exam.length + ')'));
-  const t2 = h('div', { class: 'bar' });
-  const weakN = Object.keys(store.get('weak.' + ch.id, {})).length;
-  t2.append(
-    h('button', { class: 'btn ghost', onclick: () => go({ name: 'terms', id: ch.id }) }, '📖 المصطلحات (' + ch.terms.length + ')'),
-    h('button', { class: 'btn ghost', onclick: () => go({ name: 'cards', id: ch.id }) }, '🃏 بطاقات'),
-    h('button', { class: 'btn ghost', onclick: () => go({ name: 'weak', id: ch.id }) }, '❌ نقاط ضعفي (' + weakN + ')'));
-  const t3 = h('div', { class: 'bar' });
-  const sum = h('button', { class: 'btn ghost', onclick: () => { document.body.classList.toggle('summary'); sum.textContent = document.body.classList.contains('summary') ? '↩︎ الوضع الكامل' : '⚡ مراجعة سريعة'; } }, '⚡ مراجعة سريعة');
-  const dl = h('button', { class: 'btn ghost', onclick: ev => downloadChapter(ev.target, ch) }, '⬇️ نزّل صوت الفصل');
-  t3.append(sum, dl);
-  w.append(t, t2, t3);
-
-  // sections
-  ch.sections.forEach(sec => {
-    w.append(h('h2', { class: 'sec' }, sec.title + ' · ' + sec.arTitle));
-    (SECTION_DIAGRAM[sec.id] || []).slice(0, 1).forEach(k => w.append(diagramBox(k, '')));
-    sec.paras.forEach((p, pi) => {
-      const { frag, spans } = wordSpans(p.en, p.keys, dict);
-      const st = h('span', { class: 'st' }, '');
-      const card = h('div', { class: 'para' },
-        h('p', { class: 'enp' }, frag),
-        h('div', { class: 'player' },
-          h('button', { class: 'pbtn', onclick: ev => audioBtn(ev.target, p.audio, spans, st) }, '▶ اسمع الفقرة'),
-          h('button', { class: 'pbtn small', onclick: () => { if (cur) cur.stop(); spans.forEach(s => s.classList.remove('now', 'done')); st.textContent = ''; } }, '⏹'), st),
-        h('div', { class: 'arp' }, p.ar),
-        h('details', null, h('summary', null, '💡 الشرح المبسّط'), h('div', { class: 'simple' }, p.simple)));
-      w.append(card);
-      if (pi === sec.paras.length - 1) (SECTION_DIAGRAM[sec.id] || []).slice(1).forEach(k => w.append(diagramBox(k, '')));
+  const w = h('main', { class: 'wrap home-wrap' });
+  const ch = root.CHAPTERS[store.get('last', '')];
+  const hero = h('div', { class: 'home-intro' },
+    h('div', { class: 'eyebrow' }, courses.length + ' وحدة للدراسة'),
+    h('h2', null, 'افهمها صفحة صفحة'),
+    h('p', null, 'ابدأ بالفكرة بالعربي، اقرأ النص الإنجليزي، واسمع الشرح على سرعتك. بعدين جرّب التدريب أو الامتحان.'));
+  if (ch) hero.append(h('button', { class: 'btn primary resume', onclick: () => openStep(ch) }, 'كمّل من مكانك: ' + ch.arTitle));
+  w.append(hero, h('p', { class: 'sequence-note' }, 'ترقيم الوحدات مش متسلسل؛ استخدم رقم الوحدة اللي بتدور عليها.'));
+  groups.forEach(([title, range, filter]) => {
+    const group = h('section', { class: 'unit-group' }, h('div', { class: 'group-head' }, h('h2', null, title), h('span', null, range)));
+    courses.filter(filter).forEach(c => {
+      const answered = Object.values(store.get('q.' + c.id, {}) || {}).filter(x => x === 1).length;
+      const position = currentStep(c);
+      group.append(h('button', { class: 'unit-card', 'data-unit': c.id, onclick: () => openStep(c) },
+        h('span', { class: 'unit-num' }, h('span', null, 'وحدة'), h('b', { class: 'en' }, unitNumber(c))),
+        h('span', { class: 'unit-label' }, h('strong', null, c.arTitle), h('span', { class: 'en' }, c.title),
+          h('small', null, (position ? 'صفحة ' + (position + 1) + ' · ' : '') + (answered ? answered + ' إجابة صحيحة بالتدريب' : stepsFor(c).length + ' صفحات قصيرة'))),
+        h('span', { class: 'unit-arrow', 'aria-hidden': 'true' }, '‹')));
     });
-  });
-
-  // examples
-  w.append(h('h2', { class: 'sec' }, 'من حياتك اليومية 🏠'));
-  (ch.examples || []).forEach(ex => {
-    const st = h('span', { class: 'st' }, '');
-    w.append(h('div', { class: 'ex' },
-      h('h4', null, ex.title),
-      h('div', { class: 't' }, ex.ar),
-      h('div', { class: 'player' }, h('button', { class: 'pbtn small', onclick: ev => audioBtn(ev.target, ex.audio, [], st) }, '🔊 اسمع'), st),
-      h('div', { class: 'sol' }, '✓ ' + ex.sol)));
+    w.append(group);
   });
   return w;
 }
-
-function audioBtn(btn, url, spans, st) {
-  if (!url) { st.textContent = 'الصوت لهالجزء لسا بينضاف'; return; }
-  playKaraoke(url, spans, s => {
-    if (s === 'loading') { st.textContent = '...'; btn.textContent = '⏳'; }
-    else if (s === 'playing') { st.textContent = 'بيشتغل'; btn.textContent = '⏸ وقّف'; }
-    else if (s === 'ended') { st.textContent = 'خلص'; btn.textContent = '↺ أعد'; }
-    else { st.textContent = 'الصوت لسا مش منزّل — نزّل صوت الفصل أو جرّب وانت أونلاين'; btn.textContent = '▶ اسمع الفقرة'; }
-  });
+function chapterActions(ch) {
+  const options = [ ['practice', 'تدريب'], ['exam', 'امتحان'], ['terms', 'مصطلحات'], ['cards', 'بطاقات'], ['weak', 'نقاط ضعفي'], ['summary', 'ملخّص سريع'] ];
+  const controls = h('div', { class: 'chapter-tools' }, options.map(([name, title]) =>
+    h('button', { class: 'btn ghost', onclick: () => go({ name, id: ch.id }) }, title)));
+  const download = h('button', { class: 'btn ghost offline-btn', onclick: ev => downloadChapter(ev.target, ch) }, 'تنزيل صوت الوحدة بدون إنترنت');
+  return h('details', { class: 'toolbox' }, h('summary', null, 'التدريب والامتحان وأدوات الوحدة'), controls, download);
 }
-
-function downloadChapter(btn, ch) {
-  const urls = [];
-  if (ch.intro && ch.intro.audio) urls.push(ch.intro.audio);
-  ch.sections.forEach(s => s.paras.forEach(p => p.audio && urls.push(p.audio)));
-  (ch.examples || []).forEach(e => e.audio && urls.push(e.audio));
-  btn.disabled = true; btn.textContent = '...';
-  (async () => {
-    let ok = 0;
-    for (const u of urls) { try { await loadAudio(u); ok++; btn.textContent = '⬇️ ' + ok + '/' + urls.length; } catch (e) {} }
-    btn.textContent = ok === urls.length ? '✓ الصوت جاهز أوفلاين (' + ok + ')' : '✓ ' + ok + '/' + urls.length + ' (الباقي بينضاف قريب)';
-    btn.disabled = false;
-  })();
+function chapterView(ch) {
+  const steps = stepsFor(ch), ix = currentStep(ch, view.step), row = steps[ix], last = ix === steps.length - 1;
+  const w = h('main', { class: 'wrap lesson-wrap' });
+  w.append(h('div', { class: 'lesson-top' },
+    h('button', { class: 'back', onclick: () => go({ name: 'home' }) }, '‹ كل الوحدات'),
+    h('span', { class: 'badge' }, 'وحدة ' + unitNumber(ch))),
+    h('h1', { class: 'lesson-title' }, ch.arTitle),
+    h('div', { class: 'lesson-en en', lang: 'en' }, ch.title),
+    chapterActions(ch));
+  const index = h('details', { class: 'step-index' }, h('summary', null, 'فهرس الصفحات'));
+  index.append(h('ol', null, ...steps.map((s, k) => h('li', null,
+    h('button', Object.assign({ type: 'button', onclick: () => openStep(ch, k, true) }, k === ix ? { 'aria-current': 'step' } : {}),
+      h('span', null, k + 1), s.kind === 'para' ? s.title + ' · فقرة ' + (s.pi + 1) : s.kind === 'example' ? 'مثال: ' + s.title : s.title)))));
+  w.append(h('div', { class: 'lesson-progress' },
+    h('div', { class: 'progress-caption' }, 'صفحة ' + (ix + 1) + ' من ' + steps.length),
+    h('progress', { value: ix + 1, max: steps.length, 'aria-label': 'مكانك في الوحدة' })), index);
+  const kind = row.kind === 'intro' ? 'ابدأ هون' : row.kind === 'para' ? 'فقرة ' + (row.pi + 1) + ' من ' + row.sec.paras.length : 'مثال ' + (row.ei + 1) + ' من الحياة';
+  const card = h('article', { class: 'study-card ' + row.kind }, h('div', { class: 'eyebrow' }, kind),
+    h('h2', { class: 'step-title', tabindex: '-1' }, row.title));
+  if (row.kind === 'intro') {
+    const overview = h('details', { class: 'study-fold' }, h('summary', null, 'التفاصيل والمصطلحات المهمة'), h('p', { class: 'arp' }, ch.intro.ar));
+    card.append(h('p', { class: 'quick-idea' }, takeaway[ch.id]), player(ch.intro.audio), overview);
+  } else if (row.kind === 'para') {
+    const p = row.p, { frag, spans } = wordSpans(p.en, p.keys || [], dictFor(ch));
+    card.append(h('p', { class: 'quick-idea' }, p.simple), player(p.audio, spans),
+      h('div', { class: 'bilingual' }, h('h3', null, 'النص الإنجليزي'), h('p', { class: 'enp en', lang: 'en' }, frag),
+        h('h3', null, 'الترجمة بالعربي'), h('p', { class: 'arp' }, p.ar)));
+    row.diagrams.forEach(key => card.append(diagramBox(key, '')));
+  } else {
+    const ex = row.ex;
+    card.append(player(ex.audio), h('p', { class: 'arp example-text' }, ex.ar),
+      h('details', { class: 'study-fold solution' }, h('summary', null, 'شوف الحل'), h('p', null, ex.sol)));
+  }
+  const nav = h('nav', { class: 'step-nav', 'aria-label': 'التنقّل بين صفحات الوحدة' },
+    h('div', { class: 'step-nav-inner' },
+      h('button', Object.assign({ class: 'btn ghost', onclick: () => openStep(ch, ix - 1, true) }, ix === 0 ? { disabled: '' } : {}), 'السابق'),
+      h('span', { class: 'page-count en' }, (ix + 1) + ' / ' + steps.length),
+      h('button', { class: 'btn primary', onclick: () => last ? go({ name: 'practice', id: ch.id }) : openStep(ch, ix + 1, true) }, last ? 'ابدأ التدريب' : 'التالي')));
+  w.append(card, nav);
+  return w;
+}
+function summaryView(ch) {
+  const w = h('main', { class: 'wrap' }, h('button', { class: 'back', onclick: () => openStep(ch) }, '‹ رجوع للشرح'),
+    h('h1', { class: 'lesson-title' }, 'ملخّص: ' + ch.arTitle), h('p', { class: 'quick-idea' }, takeaway[ch.id]));
+  ch.sections.forEach(sec => w.append(h('section', { class: 'study-card compact' }, h('h2', null, sectionTitle(sec)),
+    h('ul', { class: 'summary-list' }, sec.paras.map(p => h('li', null, p.simple))))));
+  return w;
+}
+async function downloadChapter(btn, ch) {
+  if (!root.caches) { btn.textContent = 'التنزيل غير متاح بهالمتصفّح'; return; }
+  const urls = [ch.intro?.audio, ...ch.sections.flatMap(s => s.paras.map(p => p.audio)), ...(ch.examples || []).map(e => e.audio)].filter(Boolean);
+  btn.disabled = true;
+  btn.textContent = 'جاري التنزيل…';
+  let ok = 0;
+  try {
+    const cache = await root.caches.open('te-audio');
+    for (const url of urls) {
+      try {
+        if (!(await cache.match(url))) {
+          const response = await fetch(url);
+          if (response.status !== 200) continue;
+          if (!(await cache.match(url))) await cache.put(url, response);
+        }
+        btn.textContent = 'تم تنزيل ' + (++ok) + ' من ' + urls.length;
+      } catch (_) { /* A failed clip does not block the rest. */ }
+    }
+  } catch (_) {}
+  btn.textContent = ok === urls.length ? '✓ جاهز بدون إنترنت (' + ok + ')' : 'تم تنزيل ' + ok + ' من ' + urls.length + ' · جرّب مرة ثانية';
+  btn.disabled = false;
 }
 
 /* ---------- practice / exam / weak ---------- */
@@ -1473,9 +1575,8 @@ function cardsView(ch) {
 /* ---------- render ---------- */
 function render() {
   app.innerHTML = '';
-  document.body.classList.remove('summary');
   const ch = view.id ? root.CHAPTERS[view.id] : null;
-  app.append(header(view.name === 'home' ? undefined : (ch ? ch.unit + ': ' + ch.title : '')));
+  if (view.name === 'home') app.append(header());
   if (view.name === 'home') app.append(home());
   else if (view.name === 'ch') app.append(chapterView(ch));
   else if (view.name === 'practice') app.append(practiceView(ch));
@@ -1483,9 +1584,10 @@ function render() {
   else if (view.name === 'weak') app.append(weakView(ch));
   else if (view.name === 'terms') app.append(termsView(ch));
   else if (view.name === 'cards') app.append(cardsView(ch));
+  else if (view.name === 'summary') app.append(summaryView(ch));
 }
 render();
 
 /* ---------- sw ---------- */
-if ('serviceWorker' in navigator) root.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) root.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
 })(typeof window !== 'undefined' ? window : globalThis);

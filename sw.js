@@ -1,11 +1,11 @@
 /* Technical English — service worker. Cache prefix te- (scoped; never touch other apps' caches). */
-const CACHE = 'te-v23';
+const CACHE = 'te-v24';
 const AC = 'te-audio';
 const ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=24',
+  './app.js?v=24',
   './content/u30.js',
   './content/u31.js',
   './content/u32.js',
@@ -23,7 +23,7 @@ const ASSETS = [
   './content/u5mat.js',
   './content/u26.js',
   './content/u6circ.js',
-  './content/u1draw.js',
+  './content/u1draw.js?v=24',
   './content/u14poly.js',
   './content/u2design.js',
   './content/u7acc.js',
@@ -32,7 +32,7 @@ const ASSETS = [
   './icon-512.png'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(url => new Request(url, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -41,31 +41,40 @@ self.addEventListener('activate', e => {
       .then(() => self.clients.claim())
   );
 });
+async function audioResponse(request) {
+  const cache = await caches.open(AC);
+  const key = new URL(request.url).origin + new URL(request.url).pathname;
+  const saved = await cache.match(key);
+  const range = request.headers.get('Range');
+  if (!saved) {
+    const response = await fetch(request);
+    if (response.status === 200) { try { await cache.put(key, response.clone()); } catch (_) {} }
+    return response;
+  }
+  if (!range) return saved;
+  const m = /^bytes=(\d*)-(\d*)$/i.exec(range);
+  if (!m || (!m[1] && !m[2])) return fetch(request);
+  const bytes = await saved.arrayBuffer(), n = bytes.byteLength;
+  const start = m[1] ? +m[1] : Math.max(0, n - +m[2]);
+  const end = Math.min(n - 1, m[1] && m[2] ? +m[2] : n - 1);
+  if (start >= n || end < start) return new Response(null, {status: 416, headers: {'Content-Range': 'bytes */' + n}});
+  return new Response(bytes.slice(start, end + 1), {status: 206, headers: {
+    'Content-Range': `bytes ${start}-${end}/${n}`,
+    'Content-Length': String(end - start + 1),
+    'Accept-Ranges': 'bytes',
+    'Content-Type': 'audio/mpeg'
+  }});
+}
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (url.origin !== location.origin) return;
-  // switch.json is always network-first (owner kill switch must be fresh)
+  const request = e.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.endsWith('/switch.json')) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-    return;
+    e.respondWith(fetch(request).catch(() => caches.match(request)));
+  } else if (/\/audio\/[^/]+\.mp3$/.test(url.pathname)) {
+    e.respondWith(audioResponse(request).catch(() => fetch(request)));
+  } else if (request.mode === 'navigate') {
+    e.respondWith(caches.open(CACHE).then(async cache => (await cache.match('./index.html')) || fetch(request)));
+  } else {
+    e.respondWith(caches.open(CACHE).then(async cache => (await cache.match(request)) || fetch(request)));
   }
-  // audio: cache-first from the persistent te-audio cache
-  if (/\/audio\/[^/]+\.mp3$/.test(url.pathname)) {
-    e.respondWith(caches.open(AC).then(async c => {
-      const hit = await c.match(e.request, { ignoreSearch: true });
-      if (hit) return hit;
-      const f = await fetch(e.request);
-      if (f.ok) { try { await c.put(e.request, f.clone()); } catch (err) {} }
-      return f;
-    }));
-    return;
-  }
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-      return res;
-    }).catch(() => caches.match('./index.html')))
-  );
 });

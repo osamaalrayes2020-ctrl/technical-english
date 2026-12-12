@@ -13,28 +13,28 @@ window.CHAPTERS.u1draw = {
         {
           en: 'In engineering, most design information is shown on drawings. Today, drawings are generally not drawn by hand. They are produced on computer, using CAD (computer-aided design) systems.',
           ar: 'بالهندسة، أغلب معلومات التصميم بتنعرض عالرسومات. اليوم الرسومات عمومًا مش مرسومة بالإيد: بتنتج عالحاسوب بأنظمة كاد (CAD — التصميم بمساعدة الحاسوب).',
-          simple: 'dwg = اختصار drawing بالكتابة.',
+          simple: 'الرسمة الهندسية بتوصّل فكرة التصميم. زمان كانوا يرسموها بالإيد؛ اليوم بنستخدم برنامج رسم اسمه CAD. وإذا شفت dwg فهي اختصار drawing.',
           audio: 'audio/u1draw_s01.mp3',
           keys: ['design information', 'drawings', 'drawn by hand', 'CAD', 'computer-aided design']
         },
         {
           en: 'A key factor on a drawing is the scale — that is, the size of items on the drawing in relation to their real size. When all the items on a drawing are shown relative to their real size, the drawing is drawn to scale, and can be called a scale drawing. An example of a scale is 1:10 (one to ten). At 1:10, an object with a length of 100 mm in real life would measure 10 mm on the drawing.',
           ar: 'عامل أساسي بالرسم هو المقياس (scale) — يعني حجم العناصر بالرسم نسبة لحجمها الحقيقي. لما كل العناصر تكون مرسومة بنسبة لحجمها الحقيقي، الرسم مسموط بمقياس (drawn to scale) وبيتسمّى رسم بمقياس (scale drawing). مثال: 1:10 (واحد لعشرة) — جسم طوله 100 مم بالواقع بيقيس 10 مم عالرسم.',
-          simple: '1:10 = كل 10 ملم بالرسم = 100 ملم حقيقة.',
+          simple: 'المقياس بيقولك قديش صغّرنا أو كبّرنا الشي بالرسم. مثلًا، 1:10 يعني كل 1 ملم عالورق بيمثّل 10 ملم بالحقيقة.',
           audio: 'audio/u1draw_s02.mp3',
           keys: ['scale', 'real size', 'drawn to scale', 'scale drawing', '1:10', 'one to ten']
         },
         {
           en: 'Most engineering designs consist of a set of drawings (a number of related drawings). General arrangement (GA) drawings show whole devices or structures, using a small scale — objects on the drawing are small relative to their real size (for example, a 1:100 drawing of an entire building). Detail drawings show parts in detail, using a large scale, such as 1:5 or 1:2. Small parts are sometimes shown in a detail as actual size (1:1), or can be enlarged to bigger than actual size (for example, 2:1).',
           ar: 'أغلب التصاميم الهندسية بتتكوّن من طقم رسومات (set of drawings — عدد رسومات مترابطة). رسومات الترتيب العام (general arrangement - GA) بتبيّن أجهزة أو منشآت كاملة بمقياس صغير — يعني العناصر عالرسم صغيرة نسبة لحجمها الحقيقي (مثلًا رسم 1:100 لبناية كاملة). والرسومات التفصيلية (detail drawings) بتبيّن الأجزاء بالتفصيل بمقياس كبير زي 1:5 أو 1:2. وأحيانًا الأجزاء الصغيرة بتترسم بالحجم الفعلي (actual size - 1:1) أو بتتكبّر لأكبر من الحجم الفعلي (مثلًا 2:1).',
-          simple: 'GA = الصورة الكبيرة (مقياس صغير)؛ detail = الزوم (مقياس كبير أو مكبّر).',
+          simple: 'تخيّل إنك عم تكبّر الصورة عالتلفون: رسمة GA بتورجيك المبنى كله، ورسمة detail بتقرّبلك على الشباك أو الوصلة لتشوف التفاصيل.',
           audio: 'audio/u1draw_s03.mp3',
           keys: ['set of drawings', 'general arrangement (GA)', 'small scale', 'detail drawings', 'large scale', 'actual size (1:1)', 'enlarged (2:1)']
         },
         {
           en: 'For electrical circuits, and pipe and duct networks, it is helpful to show designs in a simplified form. In this case, schematic drawings (often referred to as schematics) are used. An everyday example is the map of a train network.',
           ar: 'للدوائر الكهربائية وشبكات المواسير والقنوات (ducts)، مفيد نبيّن التصميم بشكل مبسّط. بهالحالة بتُستخدم الرسومات التخطيطية (schematic drawings — وبتتسمّى schematics). مثال يومي: خريطة شبكة القطارات.',
-          simple: 'schematic = توصيلات وعلاقات، مش أحجام حقيقية.',
+          simple: 'زي خريطة الباص: أهم شي تعرف أي محطة بتوصّل لأي محطة. الرسم التخطيطي (schematic) بيوضّح التوصيلات، مش الأحجام أو المسافات الحقيقية.',
           audio: 'audio/u1draw_s04.mp3',
           keys: ['electrical circuits', 'pipe and duct networks', 'simplified form', 'schematic drawings', 'schematics']
         }
@@ -46,14 +46,14 @@ window.CHAPTERS.u1draw = {
         {
           en: 'Technicians discuss different views shown on drawings — looking at components from above, from the side, etc. A view from above showing the general arrangement of the roof panels is a plan of the whole area. The four sides of the machine are shown on elevations — so one of them shows the front of the machine.',
           ar: 'الفنيون بيتناقشوا بمناظير (views) مختلفة عالرسومات — النظر للمكوّنات من فوق، من الجنب، إلخ. المنظور من فوق اللي بيبيّن الترتيب العام لألواح السقف هو المسقط الأفقي (plan) للمنطقة كلها. وأوجه المكينة الأربعة بتنعرض على واجهات (elevations) — فوحدة منها بتبيّن واجهة المكينة الأمامية.',
-          simple: 'plan = من فوق؛ elevation = من الجنب (4 جهات).',
+          simple: 'لو عم تتطلّع عالبيت من فوق، اللي بتشوفه اسمه plan. ولو واقف قدام الواجهة أو على جنب وبتتطلّع عليها مباشرة، هاد elevation.',
           audio: 'audio/u1draw_s05.mp3',
           keys: ['views', 'from above', 'from the side', 'plan', 'elevations', 'front']
         },
         {
           en: 'A section through the pipe shows the valve inside. An exploded view of the mechanism shows the components spaced out. It is hard to visualize an assembly based on two-dimensional elevations and sections; a three-dimensional view is clearer — either an oblique projection or an isometric projection.',
           ar: 'المقطع (section) خلال الماسورة بيبيّن المحبس (valve) جواها. والمنظور المتفكك (exploded view) للميكانيزم بيبيّن المكوّنات متباعدة (spaced out). وصعب نتخيّل (visualize) تجميعة (assembly) من واجهات ومقاطع ثنائية الأبعاد (two-dimensional)؛ المنظور ثلاثي الأبعاد (three-dimensional) أوضح — إما إسقاط منحرف (oblique projection) أو إسقاط متساوي القياس (isometric projection).',
-          simple: 'oblique: وجه قدام وخطوط 45° · isometric: زاوية قدام وخطوط 30° · exploded: القطع متفككة بتبين ترتيب التركيب.',
+          simple: 'بدك تشوف اللي جوّا الماسورة؟ اعمل مقطع (section). بدك تعرف كيف القطع بتركب؟ شوفها مفصولة بالترتيب (exploded view). ورسوم oblique وisometric بتبيّن الشكل بثلاثة أبعاد.',
           audio: 'audio/u1draw_s06.mp3',
           keys: ['section', 'valve', 'exploded view', 'components spaced out', 'visualize', 'assembly', 'two-dimensional', 'three-dimensional', 'oblique projection', 'isometric projection']
         }
